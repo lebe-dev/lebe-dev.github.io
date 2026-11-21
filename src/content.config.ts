@@ -58,4 +58,34 @@ const books = defineCollection({
   }),
 });
 
-export const collections = { blog, books };
+/**
+ * A translated article, at src/content/articles/<slug>.md, published at
+ * /articles/<slug>/. Russian only, like the book translations; unlike a book
+ * chapter the body is ordinary Markdown, footnotes and images included.
+ */
+const articles = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/articles' }),
+  schema: z.object({
+    // Fixed, but kept in the frontmatter: rehype plugins read the language
+    // from there (rehypeFootnoteLabels localizes the footnotes with it).
+    lang: z.literal('ru'),
+    title: z.string(),
+    subtitle: z.string().optional(),
+    description: z.string(),
+    originalTitle: z.string(),
+    originalSubtitle: z.string().optional(),
+    originalLang: z.string().default('en'),
+    author: z.string(),
+    authorUrl: z.string().url().optional(),
+    // The original. Every article page links to it, at the top and the bottom.
+    sourceUrl: z.string().url(),
+    // The original's own publication date, and the date the translation went up.
+    publishedAt: z.coerce.date(),
+    translatedAt: z.coerce.date(),
+    translatedWith: z.string().optional(),
+    draft: z.boolean().default(false),
+    showToc: z.boolean().default(true),
+  }),
+});
+
+export const collections = { blog, books, articles };

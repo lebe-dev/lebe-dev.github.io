@@ -1,0 +1,112 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import { getArticles } from '../../lib/blog';
+import { linkHost } from '../../lib/books';
+import { articleTarget } from '../../lib/readingProgress';
+import { formatDateRu, formatDateSpoken, toDateAttr } from '../../lib/subtitles';
+import { getReadingStats } from '../../i18n/utils';
+
+export const getStaticPaths = (async () =>
+  (await getArticles()).map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }))) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+const stats = getReadingStats(entry.body ?? '');
+const host = linkHost(data.sourceUrl);
+const published = data.publishedAt;
+---
+<PostLayout
+  lang="ru"
+  title={data.title}
+  description={data.description}
+  pubDate={data.translatedAt}
+  chars={stats.chars}
+  minutes={stats.minutes}
+  markdown={entry.body ?? ''}
+  readingTarget={articleTarget(entry.id)}
+  showToc={data.showToc}
+  headings={headings}
+  backHref="/articles/"
+  backLabel="Все переводы статей"
+>
+  <div class="article-credits" slot="lede">
+    {data.subtitle && <p class="article-subtitle">{data.subtitle}</p>}
+    <p>
+      Перевод статьи{' '}
+      <a
+        href={data.sourceUrl}
+        hreflang={data.originalLang}
+        lang={data.originalLang}
+        target="_blank"
+        rel="noopener"
+      >«{data.originalTitle}»<span class="visually-hidden" lang="ru"> — {host}, откроется в новой вкладке</span></a>{' '}
+      {data.authorUrl
+        ? <a href={data.authorUrl} lang={data.originalLang} target="_blank" rel="noopener">{data.author}</a>
+        : <span lang={data.originalLang}>{data.author}</span>},{' '}
+      <span class="visually-hidden">опубликованной {formatDateSpoken(published)}.</span>
+      <time datetime={toDateAttr(published)} aria-hidden="true">{formatDateRu(published)}</time><span aria-hidden="true">.</span>
+    </p>
+    {data.translatedWith && (
+      <p class="muted">Переведено с помощью {data.translatedWith}.</p>
+    )}
+  </div>
+
+  <Content />
+
+  <p class="article-source">
+    Оригинал:{' '}
+    <a href={data.sourceUrl} hreflang={data.originalLang} target="_blank" rel="noopener">
+      <span lang={data.originalLang}>{data.author}, «{data.originalTitle}»</span>
+      <span class="visually-hidden"> — {host}, откроется в новой вкладке</span>
+    </a>{' '}
+    <span aria-hidden="true">({host})</span>
+  </p>
+</PostLayout>
+
+<style>
+  .article-credits {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--rule);
+  }
+
+  .article-credits p {
+    margin: 0;
+  }
+
+  .article-credits p + p {
+    margin-top: 0.35rem;
+  }
+
+  .article-credits .article-subtitle {
+    font-family: var(--heading-serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+
+  .article-credits time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .article-source {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 2rem;
+  }
+
+  @media (prefers-contrast: more) {
+    .article-source {
+      color: var(--fg);
+    }
+  }
+</style>

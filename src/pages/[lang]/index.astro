@@ -1,5 +1,7 @@
 ---
-import { getBlogPosts } from '../../lib/blog';
+import { getArticles, getBlogPosts } from '../../lib/blog';
+import { articleHref, sortArticles } from '../../lib/articles';
+import { articleTarget } from '../../lib/readingProgress';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Bio from '../../components/Bio.astro';
 import ProjectsList from '../../components/ProjectsList.astro';
@@ -56,6 +58,20 @@ const podcastEntries: HomeEntry[] = episodes.map((e) => ({
 }));
 
 // The Russian-only sections; built for every locale but rendered only for ru.
+// An article is dated by its translation, the same date its listing shows.
+const articleEntries: HomeEntry[] = sortArticles(await getArticles())
+  .slice(0, HOME_PREVIEW)
+  .map((entry) => {
+    const { readId, progressId } = articleTarget(entry.id);
+    return {
+      href: articleHref(entry.id),
+      title: entry.data.title,
+      date: entry.data.translatedAt,
+      readId,
+      progressIds: [progressId],
+    };
+  });
+
 // A book is named rather than dated — the date a book was added says little
 // while its translation is still in progress.
 const bookEntries: HomeEntry[] = listBooks()
@@ -100,6 +116,16 @@ const subtitleEntries: HomeEntry[] = [...subtitles]
       <a href={`/${lang}/podcasts/`}>{t('section.allPodcasts')}</a>
     </p>
   </section>
+  {lang === 'ru' && articleEntries.length > 0 && (
+    <section aria-labelledby="articles-heading">
+      <h2 id="articles-heading" class="section-title">Переводы статей</h2>
+      <p class="muted section-subtitle">Статьи, которые я перевожу на русский</p>
+      <HomeEntries entries={articleEntries} />
+      <p class="section-more">
+        <a href="/articles/">Все переводы статей →</a>
+      </p>
+    </section>
+  )}
   {lang === 'ru' && (
     <section aria-labelledby="books-heading">
       <h2 id="books-heading" class="section-title">Переводы книг</h2>

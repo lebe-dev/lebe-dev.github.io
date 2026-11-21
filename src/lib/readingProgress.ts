@@ -63,6 +63,15 @@ export const postTarget = (key: string): Target => ({
   readId: `post:${key}`,
 });
 
+/**
+ * A translated article (/articles/<slug>/). It exists in one language only, so
+ * its position and its "read" flag share one id, like a post's.
+ */
+export const articleTarget = (slug: string): Target => ({
+  progressId: `article:${slug}`,
+  readId: `article:${slug}`,
+});
+
 export const podcastTarget = (slug: string, lang: string): Target => ({
   progressId: `podcast:${slug}:${lang}`,
   readId: `podcast:${slug}`,

@@ -135,7 +135,12 @@ const devPages = async (srcDir: string, langs: string[]): Promise<ManifestEntry[
     ),
   ].sort();
 
-  const urls = ['/', '/subtitles/', '/yaml/'];
+  const articles = (await listDir(path.join(srcDir, 'content', 'articles')))
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => `/articles/${name.replace(/\.md$/, '')}/`)
+    .sort();
+
+  const urls = ['/', '/subtitles/', '/yaml/', '/articles/', ...articles];
 
   for (const lang of langs) {
     const posts = (await listDir(path.join(srcDir, 'content', 'blog', lang)))

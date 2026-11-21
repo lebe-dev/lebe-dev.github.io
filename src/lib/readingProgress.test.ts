@@ -3,6 +3,7 @@ import {
   MAX_ENTRIES,
   READ_THRESHOLD,
   STORE_VERSION,
+  articleTarget,
   bookChapterTarget,
   completion,
   emptyStore,
@@ -53,6 +54,17 @@ describe('targets', () => {
     expect(bookChapterTarget('mctb2', '7').readId).not.toBe(
       bookChapterTarget('other', '7').readId,
     );
+  });
+
+  it('keys a translated article by its slug, position and read alike', () => {
+    expect(articleTarget('what-makes-art-great')).toEqual({
+      progressId: 'article:what-makes-art-great',
+      readId: 'article:what-makes-art-great',
+    });
+  });
+
+  it('keeps an article apart from a post with the same slug', () => {
+    expect(articleTarget('x').readId).not.toBe(postTarget('x').readId);
   });
 });
 

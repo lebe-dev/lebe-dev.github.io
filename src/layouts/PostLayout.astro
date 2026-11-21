@@ -4,7 +4,7 @@ import PostLangSwitch from '../components/PostLangSwitch.svelte';
 import AiUsageDisclaimer from '../components/AiUsageDisclaimer.svelte';
 import TableOfContents from '../components/TableOfContents.astro';
 import ReadingProgress from '../components/ReadingProgress.svelte';
-import { postTarget } from '../lib/readingProgress';
+import { postTarget, type Target } from '../lib/readingProgress';
 import { formatDate, useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
@@ -32,7 +32,15 @@ interface Props {
   showToc?: boolean;
   headings?: Heading[];
   /** Language-independent id of this post — its translationKey, or its slug. */
-  readingKey: string;
+  readingKey?: string;
+  /**
+   * Where the reading state lives, for content that is not a blog post (a
+   * translated article). Takes precedence over `readingKey`.
+   */
+  readingTarget?: Target;
+  /** Where the link at the bottom leads; the locale's homepage by default. */
+  backHref?: string;
+  backLabel?: string;
 }
 
 const {
@@ -53,10 +61,16 @@ const {
   showToc = true,
   headings = [],
   readingKey,
+  readingTarget,
+  backHref,
+  backLabel,
 } = Astro.props;
 const t = useTranslations(lang);
 const formattedChars = typeof chars === 'number' ? chars.toLocaleString(lang) : null;
-const reading = postTarget(readingKey);
+if (!readingTarget && !readingKey) {
+  throw new Error(`PostLayout for "${title}" needs either readingKey or readingTarget`);
+}
+const reading = readingTarget ?? postTarget(readingKey as string);
 const readingLabels = {
   progress: t('reading.progress'),
   markRead: t('reading.markRead'),
@@ -129,16 +143,19 @@ const readingLabels = {
         client:load
       />
     )}
+    {/* Content-specific matter between the meta line and the text — a
+        translated article puts its credits and the link to the original here. */}
+    <slot name="lede" />
     {showToc && <TableOfContents lang={lang} headings={headings} />}
     <slot />
     <hr />
     <p>
-      <a href={`/${lang}/`} class="back-link">
+      <a href={backHref ?? `/${lang}/`} class="back-link">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m12 19-7-7 7-7" />
           <path d="M19 12H5" />
         </svg>
-        <span>{t('nav.home')}</span>
+        <span>{backLabel ?? t('nav.home')}</span>
       </a>
     </p>
   </article>

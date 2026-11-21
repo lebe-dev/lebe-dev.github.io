@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 import svelte from '@astrojs/svelte';
 import { rehypePromptBlocks } from './src/lib/rehypePromptBlocks.ts';
+import { rehypeFootnoteLabels } from './src/lib/rehypeFootnoteLabels.ts';
 import { offline } from './src/integrations/offline.ts';
 import { parseSentryDsn } from './src/sw/shared.js';
 
@@ -44,7 +45,7 @@ export default defineConfig({
       // rehype plugin can see the original fence language.
       langAlias: { prompt: 'plaintext' },
     },
-    rehypePlugins: [rehypePromptBlocks],
+    rehypePlugins: [rehypePromptBlocks, rehypeFootnoteLabels],
   },
   server: { port: 4200, host: true },
   vite: {

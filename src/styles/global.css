@@ -368,6 +368,79 @@ video {
   color: var(--text-muted);
 }
 
+/* GFM footnotes. The heading text and the back links' labels are localized by
+   src/lib/rehypeFootnoteLabels.ts, which also replaces the hidden heading with
+   a visible one. */
+.footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+.footnotes .footnotes-title {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.footnotes ol {
+  padding-left: 1.5rem;
+}
+
+.footnotes li + li {
+  margin-top: 0.5rem;
+}
+
+.footnotes li p {
+  margin: 0;
+}
+
+.footnotes .data-footnote-backref {
+  text-decoration: none;
+  margin-left: 0.25rem;
+}
+
+[data-footnote-ref] {
+  text-decoration: none;
+  padding: 0 0.1em;
+}
+
+[data-footnote-ref]:focus-visible,
+.footnotes .data-footnote-backref:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* A footnote target lands under the top of the viewport; mark it briefly. */
+.footnotes li:target {
+  background: color-mix(in srgb, var(--link) 10%, transparent);
+  border-radius: 4px;
+}
+
+/* Images with a caption inside Markdown articles. */
+figure.md-figure {
+  margin: 1.5rem 0;
+}
+
+figure.md-figure img {
+  display: block;
+  margin: 0 auto;
+}
+
+figure.md-figure figcaption {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
 /* Available to screen readers, invisible on screen */
 .visually-hidden {
   position: absolute;

@@ -40,6 +40,10 @@ build: glossary lint
     @for l in en ru es zh ja fr de; do test -d dist/$l || (echo "❌ Missing dist/$l/" && exit 1); done
     @test -f dist/cc/index.html || (echo "❌ Missing dist/cc/index.html (calculator)" && exit 1)
     @for l in en ru es zh ja fr de; do test -f dist/$l/podcasts/index.html || (echo "❌ Missing dist/$l/podcasts/" && exit 1); done
+    @test -f dist/articles/index.html || (echo "❌ Missing dist/articles/ (article translations)" && exit 1)
+    @test -f dist/articles/what-makes-art-great/index.html || (echo "❌ Missing dist/articles/what-makes-art-great/" && exit 1)
+    @grep -q 'href="https://nabeelqu.substack.com/p/what-makes-art-great"' dist/articles/what-makes-art-great/index.html || (echo "❌ The translated article does not link to its original" && exit 1)
+    @grep -q 'href="/articles/what-makes-art-great/"' dist/ru/index.html || (echo "❌ The Russian homepage does not list the translated article" && exit 1)
     @test -f dist/books/index.html || (echo "❌ Missing dist/books/ (book translations)" && exit 1)
     @test -f dist/books/mctb2/index.html || (echo "❌ Missing dist/books/mctb2/" && exit 1)
     @grep -q 'data-read-toggle' dist/books/mctb2/index.html || (echo "❌ Book chapters carry no read toggles" && exit 1)
