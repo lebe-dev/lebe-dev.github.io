@@ -61,6 +61,7 @@ const onlyOneLang =
   description={`${episode.podcast}${episode.episode !== undefined ? ` #${episode.episode}` : ''} — ${titles[initial]}`}
   minimalHeader
   backHref={`/${lang}/podcasts/?show=${encodeURIComponent(episode.podcast)}`}
+  themeDock
 >
   <div class="episode">
     <p class="show">
