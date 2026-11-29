@@ -1,10 +1,10 @@
 ---
 import { useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
-import ThemeToggle from './ThemeToggle.svelte';
+import ThemeToggle from './ThemeToggle.astro';
 import LanguageSwitch from './LanguageSwitch.svelte';
 import OfflineToggle from './OfflineToggle.svelte';
-import SettingsMenu from './SettingsMenu.svelte';
+import SettingsMenu from './SettingsMenu.astro';
 
 type Props = { lang: Lang; showTitle?: boolean; minimal?: boolean; backHref?: string };
 const { lang, showTitle = true, minimal = false, backHref = `/${lang}/` } = Astro.props;
@@ -63,8 +63,8 @@ const settingsLabels = {
     <div class="actions">
       {!minimal && <LanguageSwitch lang={lang} label={t('lang.switch')} client:load />}
       <OfflineToggle lang={lang} labels={offlineLabels} client:idle />
-      <ThemeToggle labelLight={t('theme.light')} labelDark={t('theme.dark')} client:load />
-      <SettingsMenu labels={settingsLabels} techHref={`/${lang}/tech/`} client:idle />
+      <ThemeToggle labelLight={t('theme.light')} labelDark={t('theme.dark')} />
+      <SettingsMenu labels={settingsLabels} techHref={`/${lang}/tech/`} />
     </div>
   </div>
   {!minimal && <p class="site-tagline">{t('site.tagline')}</p>}

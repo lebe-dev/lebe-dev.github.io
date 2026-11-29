@@ -27,18 +27,36 @@
   let showToken = 0;
 
   let section: HTMLElement | null = null;
+  let sectionTop = 0;
+  let viewportHeight = 0;
   let notesInView = $state(false);
+  let hasSpot = $state(false);
   /** Scroll offset of the last place read before the notes — -1 until known. */
-  let lastY = $state(-1);
+  let lastY = -1;
 
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
   let jumpUntil = 0;
+  let scrollFrame = 0;
 
   const noteRef = (node: EventTarget | null): HTMLAnchorElement | null =>
     (node as Element | null)?.closest?.('a[data-footnote-ref]') ?? null;
 
+  function setLastY(y: number) {
+    lastY = y;
+    if (!hasSpot) hasSpot = true;
+  }
+
+  function syncSectionTop() {
+    viewportHeight = window.innerHeight;
+    sectionTop = section ? section.getBoundingClientRect().top + window.scrollY : 0;
+  }
+
   function hideTip() {
-    clearTimeout(hideTimer);
+    if (hideTimer !== undefined) {
+      clearTimeout(hideTimer);
+      hideTimer = undefined;
+    }
+    if (!tipMounted && !tipVisible) return;
     showToken += 1;
     tipVisible = false;
     tipMounted = false;
@@ -90,8 +108,9 @@
     if (!section || performance.now() < jumpUntil) return;
     // Only positions above the notes count: once the notes are on screen the
     // reader is no longer "in the text".
-    if (section.getBoundingClientRect().top > window.innerHeight * 0.55) {
-      lastY = window.scrollY;
+    const scrollY = window.scrollY;
+    if (sectionTop - scrollY > viewportHeight * 0.55) {
+      setLastY(scrollY);
     }
   }
 
@@ -103,16 +122,17 @@
 
   onMount(() => {
     const article = document.querySelector('article');
-    if (!article) return;
+    section = article?.querySelector('section[data-footnotes]') ?? null;
+    if (!article || !section) return;
 
-    section = article.querySelector('section[data-footnotes]');
+    syncSectionTop();
     rememberSpot();
 
     const onClick = (event: MouseEvent) => {
       if (!noteRef(event.target)) return;
       // The jump to the note is about to move the page: keep where the reader
       // actually was, then let the anchor do its work.
-      lastY = window.scrollY;
+      setLastY(window.scrollY);
       jumpUntil = performance.now() + JUMP_GUARD;
       hideTip();
     };
@@ -139,7 +159,17 @@
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') hideTip();
     };
+    const onScrollFrame = () => {
+      scrollFrame = 0;
+      hideTip();
+      rememberSpot();
+    };
     const onScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(onScrollFrame);
+    };
+    const onResize = () => {
+      syncSectionTop();
       hideTip();
       rememberSpot();
     };
@@ -150,27 +180,32 @@
     article.addEventListener('focusin', onFocusIn);
     article.addEventListener('focusout', onFocusOut);
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     document.addEventListener('keydown', onEscape);
 
-    let observer: IntersectionObserver | undefined;
-    if (section) {
-      observer = new IntersectionObserver(([entry]) => {
-        notesInView = entry.isIntersecting;
-      });
-      observer.observe(section);
+    const observer = new IntersectionObserver(([entry]) => {
+      notesInView = entry.isIntersecting;
+    });
+    observer.observe(section);
+
+    let resizeObserver: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(syncSectionTop);
+      resizeObserver.observe(article);
     }
 
     return () => {
+      if (scrollFrame) cancelAnimationFrame(scrollFrame);
       clearTimeout(hideTimer);
-      observer?.disconnect();
+      observer.disconnect();
+      resizeObserver?.disconnect();
       article.removeEventListener('click', onClick);
       article.removeEventListener('mouseover', onOver);
       article.removeEventListener('mouseout', onOut);
       article.removeEventListener('focusin', onFocusIn);
       article.removeEventListener('focusout', onFocusOut);
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('keydown', onEscape);
     };
   });
@@ -188,7 +223,7 @@
   </div>
 {/if}
 
-{#if notesInView && lastY >= 0}
+{#if notesInView && hasSpot}
   <button type="button" class="footnote-return" title={returnLabel} onclick={backToText}>
     <ArrowUpIcon />
     <span>{returnLabel}</span>

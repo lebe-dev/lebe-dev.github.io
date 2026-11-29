@@ -38,10 +38,19 @@
     close: string;
   };
 
-  let { labels, techHref }: { labels: Labels; techHref: string } = $props();
+  let {
+    labels,
+    techHref,
+    initialOpen = false,
+  }: { labels: Labels; techHref: string; initialOpen?: boolean } = $props();
 
+  let menuOpen = $state(false);
   let exportOpen = $state(false);
   let importOpen = $state(false);
+
+  $effect(() => {
+    if (initialOpen) menuOpen = true;
+  });
 
   let exportText = $state('');
   let copied = $state(false);
@@ -106,7 +115,7 @@
   const reload = () => location.reload();
 </script>
 
-<DropdownMenu.Root>
+<DropdownMenu.Root bind:open={menuOpen}>
   <DropdownMenu.Trigger>
     {#snippet child({ props })}
       <Button {...props} type="button" variant="ghost" size="icon" aria-label={labels.menu}>

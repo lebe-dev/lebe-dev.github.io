@@ -1,6 +1,5 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Button } from '$lib/components/ui/button';
   import CloudDownloadIcon from '@lucide/svelte/icons/cloud-download';
   import CloudCheckIcon from '@lucide/svelte/icons/cloud-check';
   import XIcon from '@lucide/svelte/icons/x';
@@ -198,10 +197,9 @@
 
 {#if known}
   <span class="offline-button">
-    <Button
+    <button
       type="button"
-      variant="ghost"
-      size="icon"
+      class="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium outline-none select-none transition-all hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 cursor-pointer [&_svg]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
       aria-label={buttonLabel}
       title={buttonLabel}
       onpointerdown={onPointerDown}
@@ -214,7 +212,7 @@
       {:else}
         <CloudDownloadIcon />
       {/if}
-    </Button>
+    </button>
     {#if syncing}
       <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
         <circle class="ring-track" cx="18" cy="18" r="16" />
@@ -244,13 +242,21 @@
   <div class="update-banner" role="status">
     <span>{labels.updateAvailable}</span>
     <span class="update-actions">
-      <Button type="button" variant="default" size="sm" onclick={applyUpdate}>
+      <button
+        type="button"
+        class="inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-[min(var(--radius-md),10px)] border border-transparent bg-primary px-2.5 text-sm font-medium text-primary-foreground whitespace-nowrap outline-none select-none transition-all hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 cursor-pointer [&_svg]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
+        onclick={applyUpdate}
+      >
         <RefreshCwIcon />
         {labels.updateAction}
-      </Button>
-      <Button type="button" variant="ghost" size="sm" onclick={() => (updateDismissed = true)}>
+      </button>
+      <button
+        type="button"
+        class="inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-[min(var(--radius-md),10px)] border border-transparent px-2.5 text-sm font-medium whitespace-nowrap outline-none select-none transition-all hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 cursor-pointer"
+        onclick={() => (updateDismissed = true)}
+      >
         {labels.updateDismiss}
-      </Button>
+      </button>
     </span>
   </div>
 {/if}

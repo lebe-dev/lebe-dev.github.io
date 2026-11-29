@@ -414,14 +414,15 @@ const readingLabels = {
   (() => {
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = lightbox?.querySelector('img');
-    if (!lightbox || !lightboxImg) return;
+    const article = document.querySelector('article');
+    if (!lightbox || !lightboxImg || !article) return;
 
-    document.querySelectorAll('article img').forEach((img) => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.hidden = false;
-      });
+    article.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof HTMLImageElement)) return;
+      lightboxImg.src = target.src;
+      lightboxImg.alt = target.alt;
+      lightbox.hidden = false;
     });
 
     const close = () => {
@@ -493,14 +494,18 @@ const readingLabels = {
     };
 
     const headings = document.querySelectorAll('article h2[id], article h3[id], article h4[id]');
+    if (headings.length === 0) return;
+
+    const template = document.createElement('a');
+    template.className = 'heading-anchor';
+    template.title = title;
+    template.setAttribute('aria-label', title);
+    template.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
+
     headings.forEach((heading) => {
       const id = heading.id;
-      const anchor = document.createElement('a');
-      anchor.className = 'heading-anchor';
+      const anchor = template.cloneNode(true);
       anchor.href = `#${id}`;
-      anchor.title = title;
-      anchor.setAttribute('aria-label', title);
-      anchor.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
 
       let resetTimer;
       anchor.addEventListener('click', async (e) => {

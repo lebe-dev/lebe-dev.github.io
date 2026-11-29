@@ -1,0 +1,86 @@
+---
+/**
+ * Static trigger for the header's "⋮" menu. The Svelte menu, its dropdown
+ * popper layer and the export/import dialogs (~190 KB of JS) are only loaded
+ * when the reader actually clicks this button, keeping initial load and idle
+ * hydration free of unused dialog/menu code.
+ */
+interface Labels {
+  menu: string;
+  techTitle: string;
+  exportTitle: string;
+  importTitle: string;
+  exportBody: string;
+  copy: string;
+  copied: string;
+  importBody: string;
+  importPlaceholder: string;
+  importAction: string;
+  importInvalid: string;
+  importDone: string;
+  importFailed: string;
+  reload: string;
+  close: string;
+}
+
+interface Props {
+  labels: Labels;
+  techHref: string;
+}
+
+const { labels, techHref } = Astro.props;
+const payload = JSON.stringify({ labels, techHref });
+---
+<span class="settings-menu-host inline-flex" data-settings-menu={payload}>
+  <button
+    type="button"
+    class="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium outline-none select-none transition-all hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 cursor-pointer"
+    aria-label={labels.menu}
+    aria-haspopup="menu"
+    aria-expanded="false"
+  >
+    <svg
+      class="size-4 pointer-events-none shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="1"></circle>
+      <circle cx="12" cy="5" r="1"></circle>
+      <circle cx="12" cy="19" r="1"></circle>
+    </svg>
+  </button>
+</span>
+
+<script>
+  import type { Component } from 'svelte';
+
+  document.querySelectorAll<HTMLElement>('[data-settings-menu]').forEach((host) => {
+    const trigger = host.querySelector('button');
+    if (!trigger) return;
+
+    let loading = false;
+    trigger.addEventListener('click', async () => {
+      if (loading) return;
+      loading = true;
+      try {
+        const props = JSON.parse(host.dataset.settingsMenu || '{}');
+        const [{ mount }, { default: SettingsMenu }] = await Promise.all([
+          import('svelte'),
+          import('./SettingsMenu.svelte'),
+        ]);
+        host.textContent = '';
+        mount(SettingsMenu as unknown as Component<Record<string, unknown>>, {
+          target: host,
+          props: { ...props, initialOpen: true },
+        });
+      } catch {
+        loading = false;
+      }
+    });
+  });
+</script>

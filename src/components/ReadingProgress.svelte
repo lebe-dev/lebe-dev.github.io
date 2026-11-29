@@ -41,13 +41,17 @@
   const RESUME_MIN_GAP = 0.02;
   const SAVE_DEBOUNCE = 400;
 
-  let ratio = $state(0);
   let read = $state(false);
   let ready = $state(false);
   /** Non-null while the resume pill is up: the stored position to jump back to. */
   let resumeTo = $state<number | null>(null);
+  let fillEl = $state<HTMLDivElement | null>(null);
 
+  let ratio = 0;
   let content: HTMLElement | null = null;
+  let contentTop = 0;
+  let contentHeight = 0;
+  let viewportHeight = 0;
   let target: Target = { progressId, readId };
   /** Nothing is written until the reader actually scrolls, so merely opening
       a page never overwrites the position saved on the previous visit. */
@@ -56,15 +60,32 @@
   let resumeTimer: ReturnType<typeof setTimeout> | undefined;
   let frame = 0;
 
-  const geometry = () => {
-    const rect = content?.getBoundingClientRect();
-    return {
-      scrollY: window.scrollY,
-      viewportHeight: window.innerHeight,
-      contentTop: rect ? rect.top + window.scrollY : 0,
-      contentHeight: content?.offsetHeight ?? 0,
-    };
+  const paint = () => {
+    if (fillEl) fillEl.style.transform = `scaleX(${ratio})`;
   };
+
+  /**
+   * Cache document geometry outside the scroll loop so scrolling only reads
+   * `window.scrollY` and never forces a synchronous layout.
+   */
+  const syncGeometry = () => {
+    viewportHeight = window.innerHeight;
+    if (!content) {
+      contentTop = 0;
+      contentHeight = 0;
+      return;
+    }
+    const rect = content.getBoundingClientRect();
+    contentTop = rect.top + window.scrollY;
+    contentHeight = content.offsetHeight;
+  };
+
+  const geometry = () => ({
+    scrollY: window.scrollY,
+    viewportHeight,
+    contentTop,
+    contentHeight,
+  });
 
   const flush = (which: Target = target) => {
     if (!dirty) return;
@@ -81,6 +102,7 @@
   const measure = () => {
     frame = 0;
     ratio = scrollRatio(geometry());
+    paint();
     dirty = true;
     if (ratio >= READ_THRESHOLD && !read) {
       read = true;
@@ -95,6 +117,12 @@
     frame = requestAnimationFrame(measure);
   };
 
+  const onLayoutChange = () => {
+    syncGeometry();
+    ratio = scrollRatio(geometry());
+    paint();
+  };
+
   const dismissResume = () => {
     resumeTo = null;
     clearTimeout(resumeTimer);
@@ -104,6 +132,7 @@
     const to = resumeTo;
     dismissResume();
     if (to === null || !content) return;
+    syncGeometry();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: scrollOffsetFor(to, geometry()), behavior: reduced ? 'auto' : 'smooth' });
   };
@@ -114,8 +143,15 @@
     clearTimeout(saveTimer);
     dismissResume();
     saveStore(setRead(loadStore(), target, read, Date.now()));
-    if (read) ratio = 1;
+    if (read) {
+      ratio = 1;
+      paint();
+    }
   };
+
+  $effect(() => {
+    if (fillEl) fillEl.style.transform = `scaleX(${ratio})`;
+  });
 
   // A podcast transcript changes its progressId when the reader switches
   // language: persist what was read in the old one before adopting the new.
@@ -127,11 +163,14 @@
     if (!ready) return;
     const store = loadStore();
     read = isRead(store, target);
+    syncGeometry();
     ratio = scrollRatio(geometry());
+    paint();
   });
 
   onMount(() => {
     content = document.querySelector<HTMLElement>(contentSelector);
+    syncGeometry();
     const store = loadStore();
     const stored = getProgress(store, target);
     read = isRead(store, target);
@@ -145,9 +184,15 @@
       resumeTimer = setTimeout(dismissResume, RESUME_TIMEOUT);
     }
 
+    let resizeObserver: ResizeObserver | undefined;
+    if (content && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(onLayoutChange);
+      resizeObserver.observe(content);
+    }
+
     const onHide = () => flush();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', onLayoutChange, { passive: true });
     window.addEventListener('pagehide', onHide);
     document.addEventListener('visibilitychange', onHide);
 
@@ -156,8 +201,9 @@
       if (frame) cancelAnimationFrame(frame);
       clearTimeout(saveTimer);
       clearTimeout(resumeTimer);
+      resizeObserver?.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onLayoutChange);
       window.removeEventListener('pagehide', onHide);
       document.removeEventListener('visibilitychange', onHide);
     };
@@ -191,7 +237,7 @@
 
 {#if ready}
   <div class="progress-rail" aria-hidden="true" title={labels.progress}>
-    <div class="progress-rail__fill" style={`transform: scaleX(${ratio})`}></div>
+    <div class="progress-rail__fill" bind:this={fillEl}></div>
   </div>
 {/if}
 

@@ -7,7 +7,7 @@ import type { Lang } from '../i18n/ui';
 import { ui, languages, ogLocale } from '../i18n/ui';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import ThemeDock from '../components/ThemeDock.svelte';
+import ThemeDock from '../components/ThemeDock.astro';
 import { sentryEnabled } from '../lib/sentry';
 
 interface Props {
@@ -128,7 +128,7 @@ const earlyErrorBuffer = `(() => {
     <Footer lang={lang} />
 
     {themeDock && (
-      <ThemeDock labelLight={t('theme.light')} labelDark={t('theme.dark')} client:idle />
+      <ThemeDock labelLight={t('theme.light')} labelDark={t('theme.dark')} />
     )}
 
     <button
@@ -168,28 +168,80 @@ const earlyErrorBuffer = `(() => {
 
     <script is:inline>
       (() => {
-        document.querySelectorAll('a[href^="http"]').forEach((link) => {
-          if (link.hostname === location.hostname) return;
-          link.target = '_blank';
-          const rel = new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
-          rel.add('noopener');
-          rel.add('noreferrer');
-          link.setAttribute('rel', [...rel].join(' '));
+        const root = document.documentElement;
+        const buttons = document.querySelectorAll('[data-theme-toggle]');
+        const syncLabels = (isDark) => {
+          buttons.forEach((btn) => {
+            const label = isDark ? btn.dataset.labelLight : btn.dataset.labelDark;
+            if (!label) return;
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('title', label);
+          });
+        };
+        syncLabels(root.classList.contains('dark'));
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const isDark = root.classList.toggle('dark');
+            syncLabels(isDark);
+            try {
+              localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            } catch {}
+          });
         });
       })();
 
       (() => {
         const btn = document.getElementById('back-to-top');
-        if (!btn) return;
+        const dock = document.getElementById('theme-dock');
+        if (!btn && !dock) return;
 
-        const onScroll = () => {
-          btn.classList.toggle('is-visible', window.scrollY > 400);
+        let frame = 0;
+        let btnVisible = false;
+        let dockVisible = false;
+
+        const update = () => {
+          frame = 0;
+          const y = window.scrollY;
+          if (btn) {
+            const show = y > 400;
+            if (show !== btnVisible) {
+              btnVisible = show;
+              btn.classList.toggle('is-visible', show);
+            }
+          }
+          if (dock) {
+            const show = y > 320;
+            if (show !== dockVisible) {
+              dockVisible = show;
+              dock.classList.toggle('is-visible', show);
+            }
+          }
         };
 
-        onScroll();
+        const onScroll = () => {
+          if (frame) return;
+          frame = requestAnimationFrame(update);
+        };
+
+        // Run in the next frame rather than synchronously after DOM mutations.
+        frame = requestAnimationFrame(update);
         window.addEventListener('scroll', onScroll, { passive: true });
-        btn.addEventListener('click', () => {
+        window.addEventListener('resize', onScroll, { passive: true });
+        btn?.addEventListener('click', () => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      })();
+
+      (() => {
+        document.querySelectorAll('a[href^="http"]').forEach((link) => {
+          if (link.hostname === location.hostname) return;
+          if (link.target !== '_blank') link.target = '_blank';
+          const current = link.getAttribute('rel') || '';
+          if (/\bnoopener\b/.test(current) && /\bnoreferrer\b/.test(current)) return;
+          const rel = new Set(current.split(/\s+/).filter(Boolean));
+          rel.add('noopener');
+          rel.add('noreferrer');
+          link.setAttribute('rel', [...rel].join(' '));
         });
       })();
     </script>
@@ -214,13 +266,17 @@ const earlyErrorBuffer = `(() => {
     color: var(--fg);
     cursor: pointer;
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     transform: translateY(0.5rem);
-    transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s, color 0.15s ease, border-color 0.15s ease;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
   }
 
   .back-to-top.is-visible {
     opacity: 0.85;
+    visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
   }
 
