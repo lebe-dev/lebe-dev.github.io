@@ -4,6 +4,7 @@ import PostLangSwitch from '../components/PostLangSwitch.svelte';
 import AiUsageDisclaimer from '../components/AiUsageDisclaimer.svelte';
 import TableOfContents from '../components/TableOfContents.astro';
 import ReadingProgress from '../components/ReadingProgress.svelte';
+import FootnoteTools from '../components/FootnoteTools.svelte';
 import { postTarget, type Target } from '../lib/readingProgress';
 import { formatDate, useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
@@ -159,6 +160,8 @@ const readingLabels = {
       </a>
     </p>
   </article>
+
+  <FootnoteTools returnLabel={t('footnotes.return')} client:idle />
 
   <div class="lightbox" id="lightbox" hidden>
     <img src="" alt="" />
