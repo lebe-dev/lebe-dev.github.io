@@ -1,0 +1,2 @@
+import{Z as w,ab as o,b1 as u,bo as S,x as e,e as h,S as x}from"./branches.CHJlQUqu.js";function n(r,s){return r===s||r?.[x]===s}function v(r={},s,i,T){var c=w.r,b=e;return o(()=>{var f,a;return u(()=>{f=a,a=[],S(()=>{n(i(...a),r)||(s(r,...a),f&&n(i(...f),r)&&s(null,...f))})}),()=>{let t=b;for(;t!==c&&t.parent!==null&&t.parent.f&h;)t=t.parent;const d=()=>{a&&n(i(...a),r)&&s(null,...a)},p=t.teardown;t.teardown=()=>{d(),p?.()}}}),r}export{v as b};
+//# sourceMappingURL=this.CCXjYbS3.js.map

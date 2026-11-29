@@ -1,0 +1,2 @@
+import"./attributes.DWnkQ7bb.js";import{aY as l,Y as n,ae as m,aQ as s,G as f,aU as p}from"./branches.CHJlQUqu.js";import{s as c}from"./snippet.CWVebHIq.js";import{p as d}from"./props.B8dYDPrT.js";import{F as h,J as o}from"./utils.0AF58xBS.js";function x(r,a){l(a,!0);let i=d(a,"tooltip",3,!1);h.create({id:o(()=>a.id),virtualEl:o(()=>a.virtualEl),ref:a.ref},i());var t=n(),e=m(t);c(e,()=>a.children??s),f(r,t),p()}export{x as F};
+//# sourceMappingURL=floating-layer-anchor.fgam7Qir.js.map
