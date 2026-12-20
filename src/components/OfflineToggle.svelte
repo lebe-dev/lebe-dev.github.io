@@ -24,9 +24,6 @@
 
   let { lang, labels }: { lang: string; labels: Labels } = $props();
 
-  // `null` until the worker answers — the button stays hidden so browsers
-  // without service workers never show a control that cannot work.
-  let known = $state(false);
   let complete = $state(false);
   let syncing = $state(false);
   let failed = $state(0);
@@ -57,6 +54,7 @@
   const send = (message: Record<string, unknown>) => worker?.postMessage({ ...message, lang });
 
   const onClick = () => {
+    if (!worker) return;
     if (syncing) {
       send({ type: 'OFFLINE_CANCEL' });
       return;
@@ -94,7 +92,6 @@
     if (!data || data.lang !== lang) return;
 
     if (data.type === 'OFFLINE_STATUS') {
-      known = true;
       complete = data.complete;
       syncing = data.syncing;
       saved = data.saved;
@@ -105,7 +102,6 @@
     }
 
     if (data.type === 'OFFLINE_SYNC') {
-      known = true;
       saved = data.saved;
       total = data.total;
       savedBytes = data.savedBytes;
@@ -178,7 +174,10 @@
         send({ type: 'OFFLINE_STATUS' });
         void registration.update().catch((error) => captureOffline('update', error, { lang }));
       })
-      .catch((error) => captureOffline('ready', error, { lang }));
+      .catch((error) => {
+        document.documentElement.classList.remove('has-sw');
+        captureOffline('ready', error, { lang });
+      });
 
     return () => {
       window.removeEventListener('online', setOnline);
@@ -196,49 +195,45 @@
 {/if}
 
 <span class="offline-button">
-  {#if known}
-    <button
-      type="button"
-      class="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium outline-none select-none transition-all hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 cursor-pointer [&_svg]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
-      aria-label={buttonLabel}
-      title={buttonLabel}
-      onpointerdown={onPointerDown}
-      onclick={onButtonClick}
-    >
-      {#if syncing}
-        <XIcon />
-      {:else if complete}
-        <CloudCheckIcon class="saved-icon" />
-      {:else}
-        <CloudDownloadIcon />
-      {/if}
-    </button>
+  <button
+    type="button"
+    class="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium outline-none select-none transition-all hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 cursor-pointer [&_svg]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
+    aria-label={buttonLabel}
+    title={buttonLabel}
+    onpointerdown={onPointerDown}
+    onclick={onButtonClick}
+  >
     {#if syncing}
-      <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
-        <circle class="ring-track" cx="18" cy="18" r="16" />
-        <circle
-          class="ring-value"
-          cx="18"
-          cy="18"
-          r="16"
-          style="stroke-dasharray: 100.5; stroke-dashoffset: {100.5 * (1 - progress)}"
-        />
-      </svg>
+      <XIcon />
+    {:else if complete}
+      <CloudCheckIcon class="saved-icon" />
+    {:else}
+      <CloudDownloadIcon />
     {/if}
+  </button>
+  {#if syncing}
+    <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+      <circle class="ring-track" cx="18" cy="18" r="16" />
+      <circle
+        class="ring-value"
+        cx="18"
+        cy="18"
+        r="16"
+        style="stroke-dasharray: 100.5; stroke-dashoffset: {100.5 * (1 - progress)}"
+      />
+    </svg>
   {/if}
 </span>
 
-{#if known}
-  <span class="visually-hidden" aria-live="polite">
-    {#if syncing}
-      {labels.saving} — {Math.round(progress * 100)}%
-    {:else if failed > 0}
-      {labels.failed}
-    {:else if complete}
-      {labels.saved}
-    {/if}
-  </span>
-{/if}
+<span class="visually-hidden" aria-live="polite">
+  {#if syncing}
+    {labels.saving} — {Math.round(progress * 100)}%
+  {:else if failed > 0}
+    {labels.failed}
+  {:else if complete}
+    {labels.saved}
+  {/if}
+</span>
 
 {#if updateReady && !updateDismissed}
   <div class="update-banner" role="status">
@@ -291,14 +286,18 @@
     }
   }
 
-  /* The slot is always rendered at button size so the button appearing after
-     hydration does not shift the rest of the header. */
+  /* Shown from SSR only when the head script marked the root as having
+     service worker support — no flash and no dead control otherwise. */
   .offline-button {
     position: relative;
-    display: inline-flex;
+    display: none;
     width: 2.25rem;
     height: 2.25rem;
     flex: none;
+  }
+
+  :global(:root.has-sw) .offline-button {
+    display: inline-flex;
   }
 
   .offline-button :global(.saved-icon) {

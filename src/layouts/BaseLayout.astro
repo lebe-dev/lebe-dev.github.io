@@ -106,6 +106,9 @@ const earlyErrorBuffer = `(() => {
             document.documentElement.classList.add('dark');
           }
         } catch {}
+        if ('serviceWorker' in navigator) {
+          document.documentElement.classList.add('has-sw');
+        }
       })();
     </script>
     <!-- Google Tag Manager -->
