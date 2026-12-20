@@ -473,6 +473,21 @@ figure.md-figure figcaption {
   display: none;
 }
 
+/* The mark is filled in from localStorage after the page paints, so it sits
+   out of flow in a reserved slot — otherwise its text could wrap onto a line
+   of its own and push every list below it down. */
+:is(.posts-list .title, .article-title, .book-title, .ep-title):has(> .reading-mark) {
+  position: relative;
+  padding-right: 3.25rem;
+}
+
+:is(.posts-list .title, .article-title, .book-title, .ep-title) > .reading-mark {
+  position: absolute;
+  top: 0.45rem;
+  right: 0;
+  margin-left: 0;
+}
+
 .reading-mark--read {
   color: #2e7d32;
 }
