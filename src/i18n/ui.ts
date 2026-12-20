@@ -169,6 +169,11 @@ export const ui = {
     'settings.close': 'Close',
     'settings.tech': 'How this site works',
     'tech.title': 'How this site works',
+    'tech.summary.title': 'Summary',
+    'tech.summary.stack': 'An open-source static site built with Astro.',
+    'tech.summary.privacy': 'The site uses no analytics or tracking cookies. It can send error reports if Sentry is configured.',
+    'tech.summary.storage': 'Settings and reading progress stay in your browser and can be transferred manually.',
+    'tech.summary.availability': 'The site supports offline reading and seven languages.',
     'tech.description':
       "How this site works: the tech stack, where your data is stored, and how reading progress works — no server, no tracking.",
     'tech.intro':
@@ -176,18 +181,18 @@ export const ui = {
     'tech.stack.title': 'Technology',
     'tech.stack.body':
       "The site is built with Astro: HTML pages are generated ahead of time, at build time. Interactive pieces — the theme and language switchers, reading progress, glossary tooltips — are separate Svelte components, loaded only where they're needed. Styling is Tailwind CSS plus a small set of UI components (shadcn-svelte), written in TypeScript. The finished site is just a set of files published on GitHub Pages.",
-    'tech.privacy.title': 'No tracking',
+    'tech.privacy.title': 'Analytics and error reporting',
     'tech.privacy.body':
-      "There's no analytics, no counters, and no cookies on this site — not from the author, not from any third party. The site has no way of knowing who visited it or what you're reading.",
+      'The site uses no analytics, visitor counters or tracking cookies. If Sentry is configured, error reports can include the error details, the page address and information about your browser.',
     'tech.storage.title': 'Where data is stored',
     'tech.storage.body':
-      "Your theme, chosen language, and reading progress across posts and chapters are all saved in your browser's localStorage — tied to this device, and never sent anywhere, because there's nowhere to send it: the site has no server. The one possible exception: if error reporting (Sentry) is enabled and something breaks, an anonymous crash report — the error text, no personal data, no reading history — may be sent to that service.",
+      "Your theme, language preferences and reading progress are stored in your browser's localStorage. The site does not sync this data between devices.",
     'tech.reading.title': 'Reading progress',
     'tech.reading.body':
       "Posts, podcast episodes, and book chapters all share one mechanism: a thin progress bar at the top of the page, an automatic \"read\" mark at around 95%, and a \"continue reading\" pill when you come back. A post counts as read regardless of which language you read it in, and a podcast episode counts as read once you've finished either one of its transcripts.",
     'tech.transfer.title': 'Moving between devices',
     'tech.transfer.body':
-      "Since nothing leaves the browser, carrying your progress to another device is a manual step: the \"⋮\" menu next to the theme switch can export everything as one line of text to copy, and import it back on the other device. Importing merges the data rather than overwriting it, so both devices keep their own progress.",
+      "Carrying your progress to another device is a manual step: the \"⋮\" menu next to the theme switch can export everything as one line of text to copy, and import it back on the other device. Importing merges the data rather than overwriting it, so both devices keep their own progress.",
     'tech.offline.title': 'Working offline',
     'tech.offline.body':
       'The site can be installed as an app and saved for offline reading — the cloud-icon button next to the theme switch. It saves the current interface language: posts, podcasts, and shared pages in that language.',
@@ -344,6 +349,11 @@ export const ui = {
     'settings.close': 'Закрыть',
     'settings.tech': 'Как устроен сайт',
     'tech.title': 'Как устроен сайт',
+    'tech.summary.title': 'Коротко',
+    'tech.summary.stack': 'Статический сайт на Astro с открытым исходным кодом.',
+    'tech.summary.privacy': 'На сайте нет аналитики и отслеживающих куки. Если настроен Sentry, сайт может отправлять отчёты об ошибках.',
+    'tech.summary.storage': 'Настройки и прогресс чтения хранятся в браузере, их можно перенести вручную.',
+    'tech.summary.availability': 'Сайт доступен на семи языках и поддерживает чтение офлайн.',
     'tech.description':
       'Как устроен этот сайт: технологии, где хранятся данные и как работает прогресс чтения — без сервера и слежки.',
     'tech.intro':
@@ -351,18 +361,18 @@ export const ui = {
     'tech.stack.title': 'Технологии',
     'tech.stack.body':
       'Сайт собран на Astro: HTML-страницы генерируются заранее, при сборке. Интерактивные части — переключатель темы и языка, прогресс чтения, всплывающие подсказки терминов — отдельные компоненты на Svelte, которые подгружаются только там, где нужны. Оформление — Tailwind CSS и небольшой набор UI-компонентов (shadcn-svelte), код на TypeScript. Готовый сайт — просто набор файлов, опубликованных на GitHub Pages.',
-    'tech.privacy.title': 'Без слежки',
+    'tech.privacy.title': 'Аналитика и отчёты об ошибках',
     'tech.privacy.body':
-      'На сайте нет аналитики, счётчиков и cookies — ни от автора, ни от сторонних сервисов. Сайт не может узнать, кто на него зашёл и что именно вы читаете: у него просто нет для этого механизма.',
+      'На сайте нет аналитики, счётчиков посещений и отслеживающих куки. Если настроен Sentry, отчёт может содержать сведения об ошибке, адрес страницы и информацию о браузере.',
     'tech.storage.title': 'Где хранятся данные',
     'tech.storage.body':
-      'Тема оформления, выбранный язык и прогресс чтения постов и глав сохраняются в localStorage вашего браузера, привязаны к этому устройству и никуда не отправляются — отправлять попросту некуда, сервера у сайта нет. Единственное возможное исключение: если на сайте включена отправка отчётов об ошибках (Sentry) и что-то ломается, анонимный отчёт о сбое — текст ошибки, без личных данных и истории чтения — может уйти в этот сервис.',
+      'Тема оформления, выбранные языки и прогресс чтения хранятся в localStorage браузера. Сайт не синхронизирует эти данные между устройствами.',
     'tech.reading.title': 'Прогресс чтения',
     'tech.reading.body':
       'У постов, эпизодов подкастов и глав книг общий механизм: тонкая полоска прогресса вверху страницы, автоматическая отметка «прочитано» примерно при 95% текста и подсказка «продолжить чтение» при возврате. Пост считается прочитанным независимо от языка, на котором вы его читали, а эпизод подкаста — как только дочитана хотя бы одна из его расшифровок.',
     'tech.transfer.title': 'Перенос между устройствами',
     'tech.transfer.body':
-      'Раз данные не покидают браузер, перенести прогресс на другое устройство можно только вручную: меню «⋮» рядом с переключателем темы выгружает всё в одну строку текста для копирования и загружает её обратно на другом устройстве. Импорт объединяет данные, а не затирает их, — оба устройства сохраняют свой прогресс.',
+      'Перенести прогресс на другое устройство можно только вручную: меню «⋮» рядом с переключателем темы выгружает всё в одну строку текста для копирования и загружает её обратно на другом устройстве. Импорт объединяет данные, а не затирает их, — оба устройства сохраняют свой прогресс.',
     'tech.offline.title': 'Работа офлайн',
     'tech.offline.body':
       'Сайт можно установить как приложение и сохранить для чтения без интернета — кнопка с иконкой облака рядом с переключателем темы. Сохраняется текущий язык интерфейса: посты, подкасты и общие страницы на этом языке.',
@@ -520,6 +530,11 @@ export const ui = {
     'settings.close': 'Cerrar',
     'settings.tech': 'Cómo funciona este sitio',
     'tech.title': 'Cómo funciona este sitio',
+    'tech.summary.title': 'Resumen',
+    'tech.summary.stack': 'Sitio estático creado con Astro y de código abierto.',
+    'tech.summary.privacy': 'El sitio no usa analítica ni cookies de seguimiento. Si Sentry está configurado, puede enviar informes de errores.',
+    'tech.summary.storage': 'Los ajustes y el progreso se guardan en el navegador y pueden transferirse manualmente.',
+    'tech.summary.availability': 'El sitio está disponible en siete idiomas y permite leer sin conexión.',
     'tech.description':
       'Cómo funciona este sitio: la tecnología usada, dónde se guardan tus datos y cómo funciona el progreso de lectura — sin servidor y sin rastreo.',
     'tech.intro':
@@ -527,18 +542,18 @@ export const ui = {
     'tech.stack.title': 'Tecnología',
     'tech.stack.body':
       'El sitio está construido con Astro: las páginas HTML se generan de antemano, durante la compilación. Las partes interactivas —el selector de tema e idioma, el progreso de lectura, las notas emergentes del glosario— son componentes Svelte independientes que se cargan solo donde se necesitan. El diseño usa Tailwind CSS y un pequeño conjunto de componentes de interfaz (shadcn-svelte), escrito en TypeScript. El sitio terminado es solo un conjunto de archivos publicados en GitHub Pages.',
-    'tech.privacy.title': 'Sin rastreo',
+    'tech.privacy.title': 'Analítica e informes de errores',
     'tech.privacy.body':
-      'Este sitio no tiene analítica, contadores ni cookies — ni del autor ni de terceros. El sitio no tiene forma de saber quién lo visitó ni qué estás leyendo.',
+      'El sitio no usa analítica, contadores de visitas ni cookies de seguimiento. Si Sentry está configurado, los informes pueden incluir detalles del error, la dirección de la página e información sobre tu navegador.',
     'tech.storage.title': 'Dónde se guardan los datos',
     'tech.storage.body':
-      'El tema, el idioma elegido y el progreso de lectura de artículos y capítulos se guardan en el localStorage de tu navegador, ligados a este dispositivo, y nunca se envían a ningún sitio, porque no hay dónde enviarlos: el sitio no tiene servidor. La única posible excepción: si el reporte de errores (Sentry) está activado y algo falla, se puede enviar un informe anónimo del fallo —el texto del error, sin datos personales ni historial de lectura— a ese servicio.',
+      'El tema, tus preferencias de idioma y el progreso de lectura se guardan en el localStorage de tu navegador. El sitio no sincroniza estos datos entre dispositivos.',
     'tech.reading.title': 'Progreso de lectura',
     'tech.reading.body':
       'Los artículos, los episodios de podcast y los capítulos de libros comparten un mismo mecanismo: una fina barra de progreso en la parte superior de la página, una marca automática de «leído» alrededor del 95%, y un aviso de «continuar leyendo» al volver. Un artículo cuenta como leído sin importar en qué idioma lo leíste, y un episodio de podcast cuenta como leído en cuanto terminas cualquiera de sus transcripciones.',
     'tech.transfer.title': 'Trasladar datos entre dispositivos',
     'tech.transfer.body':
-      'Como nada sale del navegador, llevar tu progreso a otro dispositivo es un paso manual: el menú «⋮» junto al selector de tema puede exportar todo como una línea de texto para copiar, e importarla de vuelta en el otro dispositivo. Importar combina los datos en lugar de sobrescribirlos, así que ambos dispositivos conservan su propio progreso.',
+      'Llevar tu progreso a otro dispositivo es un paso manual: el menú «⋮» junto al selector de tema puede exportar todo como una línea de texto para copiar, e importarla de vuelta en el otro dispositivo. Importar combina los datos en lugar de sobrescribirlos, así que ambos dispositivos conservan su propio progreso.',
     'tech.offline.title': 'Funcionamiento sin conexión',
     'tech.offline.body':
       'El sitio se puede instalar como una app y guardar para leer sin conexión —el botón con el icono de nube junto al selector de tema. Guarda el idioma de interfaz actual: artículos, podcasts y páginas comunes en ese idioma.',
@@ -693,6 +708,11 @@ export const ui = {
     'settings.close': '关闭',
     'settings.tech': '本站是如何运作的',
     'tech.title': '本站是如何运作的',
+    'tech.summary.title': '摘要',
+    'tech.summary.stack': '基于 Astro 的静态网站，源代码开放。',
+    'tech.summary.privacy': '本站不使用访问分析工具或追踪 Cookie。配置 Sentry 后，网站可能发送错误报告。',
+    'tech.summary.storage': '设置和阅读进度保存在浏览器中，可以手动转移。',
+    'tech.summary.availability': '网站支持七种语言和离线阅读。',
     'tech.description':
       '本站是如何运作的：技术栈、数据保存在哪里，以及阅读进度如何工作——没有服务器，也没有追踪。',
     'tech.intro':
@@ -700,18 +720,18 @@ export const ui = {
     'tech.stack.title': '技术',
     'tech.stack.body':
       '本站使用 Astro 构建：HTML 页面在构建时提前生成。交互部分——主题和语言切换、阅读进度、术语提示——是独立的 Svelte 组件，只在需要的地方加载。样式使用 Tailwind CSS 和一小套界面组件（shadcn-svelte），代码用 TypeScript 编写。构建完成的网站只是发布在 GitHub Pages 上的一组文件。',
-    'tech.privacy.title': '没有追踪',
+    'tech.privacy.title': '访问分析与错误报告',
     'tech.privacy.body':
-      '本站没有统计分析、访问计数器，也没有 cookie——无论是作者自己的，还是第三方的。网站没有任何办法知道谁访问过它，或者你在读什么。',
+      '本站不使用访问分析工具、访问计数器或追踪 Cookie。配置 Sentry 后，错误报告可能包含错误详情、页面地址和浏览器信息。',
     'tech.storage.title': '数据保存在哪里',
     'tech.storage.body':
-      '主题、选择的语言，以及文章和章节的阅读进度，都保存在你浏览器的 localStorage 中，只属于这台设备，从不会发送到任何地方——因为根本没有地方可发：本站没有服务器。唯一可能的例外：如果开启了错误报告（Sentry），当出现故障时，可能会向该服务发送一份匿名的崩溃报告（错误文本、技术信息），其中不含任何个人数据或阅读记录。',
+      '主题、语言偏好和阅读进度保存在浏览器的 localStorage 中。网站不会在设备间同步这些数据。',
     'tech.reading.title': '阅读进度',
     'tech.reading.body':
       '文章、播客节目和书籍章节共用同一套机制：页面顶部一条细细的进度条，读到约 95% 时自动标记为"已读"，返回时会出现"继续阅读"的提示。无论你用哪种语言阅读，一篇文章都算作已读；播客节目只要读完任意一种语言的文字稿，就算作已读。',
     'tech.transfer.title': '在设备之间转移',
     'tech.transfer.body':
-      '由于数据不会离开浏览器，把进度带到另一台设备只能手动完成：主题切换旁边的"⋮"菜单可以把所有数据导出为一行文本以便复制，也可以在另一台设备上导入回来。导入是合并数据，而不是覆盖，所以两台设备都会保留各自的进度。',
+      '把进度带到另一台设备只能手动完成：主题切换旁边的"⋮"菜单可以把所有数据导出为一行文本以便复制，也可以在另一台设备上导入回来。导入是合并数据，而不是覆盖，所以两台设备都会保留各自的进度。',
     'tech.offline.title': '离线使用',
     'tech.offline.body':
       '本站可以安装为应用，并保存到本地供离线阅读——就是主题切换旁边那个云朵图标按钮。它保存的是当前的界面语言：该语言下的文章、播客和公共页面。',
@@ -866,6 +886,11 @@ export const ui = {
     'settings.close': '閉じる',
     'settings.tech': 'このサイトの仕組み',
     'tech.title': 'このサイトの仕組み',
+    'tech.summary.title': '概要',
+    'tech.summary.stack': 'Astro で作られた静的サイトで、ソースコードは公開されています。',
+    'tech.summary.privacy': 'アクセス解析や追跡 Cookie は使っていません。Sentry が設定されている場合、エラー報告が送信されることがあります。',
+    'tech.summary.storage': '設定と読書の進捗はブラウザに保存され、手動で移行できます。',
+    'tech.summary.availability': '7 言語に対応し、オフラインでも読めます。',
     'tech.description':
       'このサイトの仕組み：使用している技術、データの保存場所、読書進捗の仕組みについて——サーバーもトラッキングもありません。',
     'tech.intro':
@@ -873,18 +898,18 @@ export const ui = {
     'tech.stack.title': '技術スタック',
     'tech.stack.body':
       'サイトは Astro で構築されており、HTML ページはビルド時にあらかじめ生成されます。テーマ切り替え、言語切り替え、読書進捗、用語のツールチップといったインタラクティブな部分は、必要な場所だけで読み込まれる独立した Svelte コンポーネントです。デザインには Tailwind CSS と小さな UI コンポーネント集（shadcn-svelte）を使い、コードは TypeScript で書かれています。完成したサイトは GitHub Pages に公開されたただのファイル群です。',
-    'tech.privacy.title': 'トラッキングなし',
+    'tech.privacy.title': 'アクセス解析とエラー報告',
     'tech.privacy.body':
-      'このサイトにはアクセス解析もカウンターも Cookie もありません——作者自身のものも、第三者のものもです。誰がアクセスしたか、何を読んでいるかをサイトが知る手段は一切ありません。',
+      'このサイトではアクセス解析、アクセスカウンター、追跡 Cookie を使っていません。Sentry が設定されている場合、エラー報告にエラーの詳細、ページの URL、ブラウザ情報が含まれることがあります。',
     'tech.storage.title': 'データの保存場所',
     'tech.storage.body':
-      'テーマ、選択した言語、記事や章の読書進捗はすべてブラウザの localStorage に保存され、この端末だけに紐づいており、どこにも送信されません——送る先自体が存在しないからです。サイトにサーバーはありません。唯一の例外は、エラーレポート（Sentry）が有効になっている場合で、不具合が起きたときに匿名のクラッシュレポート（エラー内容などの技術情報のみで、個人情報や読書履歴は含まれません）がそのサービスに送られることがあります。',
+      'テーマ、言語設定、読書の進捗はブラウザの localStorage に保存されます。これらのデータは端末間で自動同期されません。',
     'tech.reading.title': '読書進捗',
     'tech.reading.body':
       '記事、ポッドキャストのエピソード、書籍の章はすべて同じ仕組みを共有しています。ページ上部の細い進捗バー、約95%読むと自動でつく「既読」マーク、戻ってきたときに表示される「続きから読む」の案内です。記事はどの言語で読んでも既読として扱われ、ポッドキャストのエピソードはどちらか一方の文字起こしを読み終えれば既読になります。',
     'tech.transfer.title': '端末間でのデータ移行',
     'tech.transfer.body':
-      'データはブラウザの外に出ないため、別の端末へ進捗を持って行くには手動での操作が必要です。テーマ切り替えの隣にある「⋮」メニューから、すべてのデータを1行のテキストとしてコピー用に書き出し、別の端末で読み込むことができます。読み込みはデータを上書きするのではなく統合するので、両方の端末がそれぞれの進捗を保持します。',
+      '別の端末へ進捗を持って行くには手動での操作が必要です。テーマ切り替えの隣にある「⋮」メニューから、すべてのデータを1行のテキストとしてコピー用に書き出し、別の端末で読み込むことができます。読み込みはデータを上書きするのではなく統合するので、両方の端末がそれぞれの進捗を保持します。',
     'tech.offline.title': 'オフラインでの利用',
     'tech.offline.body':
       'このサイトはアプリとしてインストールでき、オフライン閲覧用に保存することもできます——テーマ切り替えの隣にある雲のアイコンのボタンです。保存されるのは現在のインターフェース言語（その言語の記事、ポッドキャスト、共通ページ）です。',
@@ -1042,6 +1067,11 @@ export const ui = {
     'settings.close': 'Fermer',
     'settings.tech': 'Comment fonctionne ce site',
     'tech.title': 'Comment fonctionne ce site',
+    'tech.summary.title': 'En bref',
+    'tech.summary.stack': 'Site statique créé avec Astro et dont le code source est ouvert.',
+    'tech.summary.privacy': 'Le site n’utilise ni mesure d’audience ni cookies de suivi. Si Sentry est configuré, il peut envoyer des rapports d’erreur.',
+    'tech.summary.storage': 'Les réglages et la progression sont enregistrés dans le navigateur et peuvent être transférés manuellement.',
+    'tech.summary.availability': 'Le site est disponible en sept langues et se lit hors ligne.',
     'tech.description':
       'Comment fonctionne ce site : la stack technique, où sont stockées vos données, et comment fonctionne le suivi de lecture — sans serveur ni pistage.',
     'tech.intro':
@@ -1049,18 +1079,18 @@ export const ui = {
     'tech.stack.title': 'Technologies',
     'tech.stack.body':
       "Le site est construit avec Astro : les pages HTML sont générées à l'avance, lors de la compilation. Les parties interactives — le sélecteur de thème et de langue, le suivi de lecture, les info-bulles du glossaire — sont des composants Svelte séparés, chargés uniquement là où c'est nécessaire. La mise en forme utilise Tailwind CSS et un petit ensemble de composants d'interface (shadcn-svelte), le code est écrit en TypeScript. Le site fini n'est qu'un ensemble de fichiers publiés sur GitHub Pages.",
-    'tech.privacy.title': 'Aucun pistage',
+    'tech.privacy.title': 'Mesure d’audience et rapports d’erreur',
     'tech.privacy.body':
-      "Ce site n'a ni analyse d'audience, ni compteur, ni cookie — ni de l'auteur, ni d'un tiers. Le site n'a aucun moyen de savoir qui l'a visité ni ce que vous lisez.",
+      'Le site n’utilise ni mesure d’audience, ni compteur de visites, ni cookies de suivi. Si Sentry est configuré, les rapports peuvent inclure les détails de l’erreur, l’adresse de la page et des informations sur votre navigateur.',
     'tech.storage.title': 'Où sont stockées les données',
     'tech.storage.body':
-      "Le thème, la langue choisie et la progression de lecture des articles et chapitres sont enregistrés dans le localStorage de votre navigateur, liés à cet appareil, et ne sont jamais envoyés ailleurs, car il n'y a nulle part où les envoyer : le site n'a pas de serveur. La seule exception possible : si le signalement d'erreurs (Sentry) est activé et qu'un problème survient, un rapport anonyme du plantage — le texte de l'erreur, sans donnée personnelle ni historique de lecture — peut être envoyé à ce service.",
+      'Le thème, les préférences de langue et la progression de lecture sont enregistrés dans le localStorage de votre navigateur. Le site ne synchronise pas ces données entre appareils.',
     'tech.reading.title': 'Suivi de lecture',
     'tech.reading.body':
       "Les articles, les épisodes de podcast et les chapitres de livres partagent un même mécanisme : une fine barre de progression en haut de la page, un marquage automatique « lu » vers 95 %, et une invite « reprendre la lecture » à votre retour. Un article compte comme lu quelle que soit la langue dans laquelle vous l'avez lu, et un épisode de podcast compte comme lu dès que vous avez terminé l'une de ses transcriptions.",
     'tech.transfer.title': 'Transférer entre appareils',
     'tech.transfer.body':
-      "Puisque rien ne quitte le navigateur, transférer votre progression vers un autre appareil se fait à la main : le menu « ⋮ » à côté du sélecteur de thème peut exporter toutes les données sous forme d'une ligne de texte à copier, puis les importer sur l'autre appareil. L'import fusionne les données au lieu de les écraser, donc chaque appareil conserve sa propre progression.",
+      "Transférer votre progression vers un autre appareil se fait à la main : le menu « ⋮ » à côté du sélecteur de thème peut exporter toutes les données sous forme d'une ligne de texte à copier, puis les importer sur l'autre appareil. L'import fusionne les données au lieu de les écraser, donc chaque appareil conserve sa propre progression.",
     'tech.offline.title': 'Fonctionnement hors ligne',
     'tech.offline.body':
       "Le site peut être installé comme une application et enregistré pour une lecture hors ligne — le bouton avec l'icône de nuage à côté du sélecteur de thème. Il enregistre la langue d'interface actuelle : articles, podcasts et pages communes dans cette langue.",
@@ -1218,6 +1248,11 @@ export const ui = {
     'settings.close': 'Schließen',
     'settings.tech': 'Wie diese Website funktioniert',
     'tech.title': 'Wie diese Website funktioniert',
+    'tech.summary.title': 'Kurzfassung',
+    'tech.summary.stack': 'Statische Website mit Astro und offenem Quellcode.',
+    'tech.summary.privacy': 'Die Website verwendet weder Webanalyse noch Tracking-Cookies. Wenn Sentry eingerichtet ist, kann sie Fehlerberichte senden.',
+    'tech.summary.storage': 'Einstellungen und Lesefortschritt bleiben im Browser und lassen sich manuell übertragen.',
+    'tech.summary.availability': 'Die Website ist in sieben Sprachen verfügbar und kann offline gelesen werden.',
     'tech.description':
       'Wie diese Website funktioniert: der technische Stack, wo Ihre Daten gespeichert werden und wie der Lesefortschritt funktioniert — ohne Server und ohne Tracking.',
     'tech.intro':
@@ -1225,18 +1260,18 @@ export const ui = {
     'tech.stack.title': 'Technologie',
     'tech.stack.body':
       'Die Website ist mit Astro gebaut: HTML-Seiten werden im Voraus, beim Build, erzeugt. Interaktive Teile — der Theme- und Sprachumschalter, der Lesefortschritt, die Begriffs-Tooltips — sind eigenständige Svelte-Komponenten, die nur dort geladen werden, wo sie gebraucht werden. Das Design nutzt Tailwind CSS und einen kleinen Satz an UI-Komponenten (shadcn-svelte), der Code ist in TypeScript geschrieben. Die fertige Website ist nur eine Sammlung von Dateien, die auf GitHub Pages veröffentlicht sind.',
-    'tech.privacy.title': 'Kein Tracking',
+    'tech.privacy.title': 'Webanalyse und Fehlerberichte',
     'tech.privacy.body':
-      'Diese Website hat keine Analysewerkzeuge, keine Zähler und keine Cookies — weder vom Autor noch von Dritten. Die Website hat keine Möglichkeit zu wissen, wer sie besucht hat oder was Sie gerade lesen.',
+      'Die Website verwendet keine Webanalyse, keine Besucherzähler und keine Tracking-Cookies. Wenn Sentry eingerichtet ist, können Fehlerberichte Details zum Fehler, die Seitenadresse und Browserinformationen enthalten.',
     'tech.storage.title': 'Wo Daten gespeichert werden',
     'tech.storage.body':
-      'Theme, gewählte Sprache und der Lesefortschritt bei Artikeln und Kapiteln werden im localStorage Ihres Browsers gespeichert, gebunden an dieses Gerät, und niemals irgendwohin gesendet — denn es gibt nichts, wohin man sie senden könnte: Die Website hat keinen Server. Die einzige mögliche Ausnahme: Wenn die Fehlerberichterstattung (Sentry) aktiviert ist und etwas nicht funktioniert, kann ein anonymer Absturzbericht — der Fehlertext, ohne persönliche Daten oder Leseverlauf — an diesen Dienst gesendet werden.',
+      'Design, Spracheinstellungen und Lesefortschritt werden im localStorage Ihres Browsers gespeichert. Die Website synchronisiert diese Daten nicht zwischen Geräten.',
     'tech.reading.title': 'Lesefortschritt',
     'tech.reading.body':
       'Artikel, Podcast-Folgen und Buchkapitel teilen sich einen Mechanismus: einen dünnen Fortschrittsbalken oben auf der Seite, eine automatische „Gelesen"-Markierung bei etwa 95 % und einen „Weiterlesen"-Hinweis, wenn Sie zurückkehren. Ein Artikel gilt unabhängig von der gelesenen Sprache als gelesen, und eine Podcast-Folge gilt als gelesen, sobald eines ihrer Transkripte fertig gelesen wurde.',
     'tech.transfer.title': 'Zwischen Geräten übertragen',
     'tech.transfer.body':
-      'Da nichts den Browser verlässt, ist das Übertragen des Fortschritts auf ein anderes Gerät ein manueller Schritt: Das „⋮"-Menü neben dem Theme-Umschalter kann alle Daten als eine Textzeile zum Kopieren exportieren und auf dem anderen Gerät wieder importieren. Der Import führt die Daten zusammen, statt sie zu überschreiben — beide Geräte behalten so ihren eigenen Fortschritt.',
+      'Das Übertragen des Fortschritts auf ein anderes Gerät ein manueller Schritt: Das „⋮"-Menü neben dem Theme-Umschalter kann alle Daten als eine Textzeile zum Kopieren exportieren und auf dem anderen Gerät wieder importieren. Der Import führt die Daten zusammen, statt sie zu überschreiben — beide Geräte behalten so ihren eigenen Fortschritt.',
     'tech.offline.title': 'Offline-Nutzung',
     'tech.offline.body':
       'Die Website lässt sich als App installieren und zum Offline-Lesen speichern — über die Schaltfläche mit dem Wolken-Symbol neben dem Theme-Umschalter. Gespeichert wird die aktuelle Oberflächensprache: Artikel, Podcasts und gemeinsame Seiten in dieser Sprache.',

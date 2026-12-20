@@ -21,6 +21,16 @@ const t = useTranslations(lang);
     <h1>{t('tech.title')}</h1>
     <p class="muted">{t('tech.intro')}</p>
 
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title">{t('tech.summary.title')}</h2>
+      <ul>
+        <li>{t('tech.summary.stack')}</li>
+        <li>{t('tech.summary.privacy')}</li>
+        <li>{t('tech.summary.storage')}</li>
+        <li>{t('tech.summary.availability')}</li>
+      </ul>
+    </section>
+
     <h2>{t('tech.stack.title')}</h2>
     <p>{t('tech.stack.body')}</p>
 
