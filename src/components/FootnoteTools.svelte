@@ -1,88 +1,58 @@
 <script lang="ts">
-  /**
-   * Footnote helpers for the reading layout: a themed preview of a note on
-   * hover or keyboard focus, and a way back to the text from anywhere in the
-   * notes. Both read the notes produced by GFM, so nothing is duplicated in the
-   * Markdown.
-   */
   import { onMount, tick } from 'svelte';
-  import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
 
-  let { returnLabel }: { returnLabel: string } = $props();
-
-  /** Leaving the reference for a moment must not hide the preview. */
-  const HIDE_DELAY = 120;
-  /** Distance between the reference and the preview. */
   const GAP = 10;
-  /** The preview never touches the window edge. */
   const EDGE = 8;
-  /** Ignore the scroll events caused by jumping to a note. */
-  const JUMP_GUARD = 700;
+  const HIDE_DELAY = 200;
 
   let tipEl: HTMLDivElement | null = null;
   let tipHtml = $state('');
   let tipStyle = $state('');
   let tipMounted = $state(false);
   let tipVisible = $state(false);
+  let activeRef: HTMLAnchorElement | null = null;
+  let pinned = false;
   let showToken = 0;
-
-  let section: HTMLElement | null = null;
-  let sectionTop = 0;
-  let viewportHeight = 0;
-  let notesInView = $state(false);
-  let hasSpot = $state(false);
-  /** Scroll offset of the last place read before the notes — -1 until known. */
-  let lastY = -1;
-
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
-  let jumpUntil = 0;
-  let scrollFrame = 0;
 
   const noteRef = (node: EventTarget | null): HTMLAnchorElement | null =>
     (node as Element | null)?.closest?.('a[data-footnote-ref]') ?? null;
 
-  function setLastY(y: number) {
-    lastY = y;
-    if (!hasSpot) hasSpot = true;
-  }
-
-  function syncSectionTop() {
-    viewportHeight = window.innerHeight;
-    sectionTop = section ? section.getBoundingClientRect().top + window.scrollY : 0;
-  }
-
   function hideTip() {
-    if (hideTimer !== undefined) {
-      clearTimeout(hideTimer);
-      hideTimer = undefined;
-    }
-    if (!tipMounted && !tipVisible) return;
+    clearTimeout(hideTimer);
     showToken += 1;
+    activeRef?.setAttribute('aria-expanded', 'false');
+    activeRef = null;
+    pinned = false;
     tipVisible = false;
     tipMounted = false;
   }
 
   function scheduleHide() {
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(hideTip, HIDE_DELAY);
+    if (!pinned) hideTimer = setTimeout(() => {
+      if (document.activeElement === activeRef || tipEl?.contains(document.activeElement)) return;
+      hideTip();
+    }, HIDE_DELAY);
   }
 
   async function showTip(ref: HTMLAnchorElement) {
+    clearTimeout(hideTimer);
     const id = decodeURIComponent((ref.getAttribute('href') ?? '').replace(/^#/, ''));
     const note = id ? document.getElementById(id) : null;
     if (!note) return;
+    if (activeRef === ref && tipMounted) return;
 
-    clearTimeout(hideTimer);
-    const token = (showToken += 1);
-
-    // The back link belongs to the notes section, not to the preview.
+    activeRef?.setAttribute('aria-expanded', 'false');
+    activeRef = ref;
+    ref.setAttribute('aria-expanded', 'true');
+    const token = ++showToken;
     const clone = note.cloneNode(true) as HTMLElement;
     clone.querySelectorAll('[data-footnote-backref]').forEach((node) => node.remove());
-
+    clone.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
     tipHtml = clone.innerHTML;
     tipMounted = true;
     tipVisible = false;
-    // Measure off screen, then place it against the reference.
     tipStyle = 'top: -9999px; left: -9999px;';
     await tick();
     if (!tipEl || token !== showToken) return;
@@ -90,232 +60,150 @@
     const rect = ref.getBoundingClientRect();
     const width = tipEl.offsetWidth;
     const height = tipEl.offsetHeight;
-
     let top = rect.top - height - GAP;
     if (top < EDGE) top = rect.bottom + GAP;
-    if (top + height > window.innerHeight - EDGE) {
-      top = Math.max(EDGE, window.innerHeight - height - EDGE);
-    }
-
-    let left = rect.left + rect.width / 2 - width / 2;
-    left = Math.min(Math.max(EDGE, left), window.innerWidth - width - EDGE);
-
+    top = Math.max(EDGE, Math.min(top, window.innerHeight - height - EDGE));
+    const left = Math.max(EDGE, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - EDGE));
     tipStyle = `top: ${Math.round(top)}px; left: ${Math.round(left)}px;`;
     tipVisible = true;
   }
 
-  function rememberSpot() {
-    if (!section || performance.now() < jumpUntil) return;
-    // Only positions above the notes count: once the notes are on screen the
-    // reader is no longer "in the text".
-    const scrollY = window.scrollY;
-    if (sectionTop - scrollY > viewportHeight * 0.55) {
-      setLastY(scrollY);
-    }
-  }
-
-  function backToText() {
-    if (lastY < 0) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: lastY, behavior: reduced ? 'auto' : 'smooth' });
-  }
-
   onMount(() => {
     const article = document.querySelector('article');
-    section = article?.querySelector('section[data-footnotes]') ?? null;
+    const section = article?.querySelector<HTMLElement>('section[data-footnotes]');
     if (!article || !section) return;
 
-    syncSectionTop();
-    rememberSpot();
+    const refs = article.querySelectorAll<HTMLAnchorElement>('a[data-footnote-ref]');
+    refs.forEach((ref) => {
+      ref.setAttribute('aria-expanded', 'false');
+      ref.setAttribute('aria-controls', 'footnote-popup');
+      ref.setAttribute('aria-haspopup', 'dialog');
+    });
+    section.hidden = true;
 
     const onClick = (event: MouseEvent) => {
-      if (!noteRef(event.target)) return;
-      // The jump to the note is about to move the page: keep where the reader
-      // actually was, then let the anchor do its work.
-      setLastY(window.scrollY);
-      jumpUntil = performance.now() + JUMP_GUARD;
-      hideTip();
+      const ref = noteRef(event.target);
+      if (ref && article.contains(ref)) {
+        const id = decodeURIComponent((ref.getAttribute('href') ?? '').replace(/^#/, ''));
+        if (!id || !document.getElementById(id)) return;
+        event.preventDefault();
+        if (activeRef === ref && pinned) {
+          hideTip();
+        } else {
+          pinned = true;
+          void showTip(ref).then(() => {
+            if (event.detail === 0 && activeRef === ref) tipEl?.focus();
+          });
+        }
+      } else if (!tipEl?.contains(event.target as Node)) {
+        hideTip();
+      }
     };
-
     const onOver = (event: MouseEvent) => {
       const ref = noteRef(event.target);
-      if (ref) void showTip(ref);
+      if (ref && (!pinned || activeRef === ref)) void showTip(ref);
     };
-
     const onOut = (event: MouseEvent) => {
       const ref = noteRef(event.target);
-      if (!ref) return;
-      const to = event.relatedTarget as Node | null;
-      if (to && ref.contains(to)) return;
-      scheduleHide();
+      if (ref && !ref.contains(event.relatedTarget as Node | null)) scheduleHide();
     };
-
     const onFocusIn = (event: FocusEvent) => {
       const ref = noteRef(event.target);
-      if (ref) void showTip(ref);
+      if (ref && (!pinned || activeRef === ref)) void showTip(ref);
     };
-
-    const onFocusOut = () => scheduleHide();
+    const onFocusOut = (event: FocusEvent) => {
+      if (!tipEl?.contains(event.relatedTarget as Node | null)) scheduleHide();
+    };
     const onEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') hideTip();
+      if (event.key === 'Escape' && activeRef) {
+        const ref = activeRef;
+        hideTip();
+        ref.focus();
+        hideTip();
+      }
     };
-    const onScrollFrame = () => {
-      scrollFrame = 0;
+    const onScroll = (event: Event) => {
+      if (event.target !== document && event.target !== window) return;
       hideTip();
-      rememberSpot();
-    };
-    const onScroll = () => {
-      if (scrollFrame) return;
-      scrollFrame = requestAnimationFrame(onScrollFrame);
-    };
-    const onResize = () => {
-      syncSectionTop();
-      hideTip();
-      rememberSpot();
     };
 
-    article.addEventListener('click', onClick);
+    document.addEventListener('click', onClick);
     article.addEventListener('mouseover', onOver);
     article.addEventListener('mouseout', onOut);
     article.addEventListener('focusin', onFocusIn);
     article.addEventListener('focusout', onFocusOut);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize, { passive: true });
     document.addEventListener('keydown', onEscape);
-
-    const observer = new IntersectionObserver(([entry]) => {
-      notesInView = entry.isIntersecting;
-    });
-    observer.observe(section);
-
-    let resizeObserver: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(syncSectionTop);
-      resizeObserver.observe(article);
-    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', hideTip);
 
     return () => {
-      if (scrollFrame) cancelAnimationFrame(scrollFrame);
-      clearTimeout(hideTimer);
-      observer.disconnect();
-      resizeObserver?.disconnect();
-      article.removeEventListener('click', onClick);
+      hideTip();
+      section.hidden = false;
+      refs.forEach((ref) => {
+        ref.removeAttribute('aria-expanded');
+        ref.removeAttribute('aria-controls');
+        ref.removeAttribute('aria-haspopup');
+      });
+      document.removeEventListener('click', onClick);
       article.removeEventListener('mouseover', onOver);
       article.removeEventListener('mouseout', onOut);
       article.removeEventListener('focusin', onFocusIn);
       article.removeEventListener('focusout', onFocusOut);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
       document.removeEventListener('keydown', onEscape);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', hideTip);
     };
   });
 </script>
 
 {#if tipMounted}
   <div
+    id="footnote-popup"
     class="footnote-tip"
     class:is-visible={tipVisible}
-    role="tooltip"
+    role="dialog"
+    tabindex="-1"
+    aria-label={activeRef?.getAttribute('data-footnote-ref') || activeRef?.textContent || ''}
     style={tipStyle}
     bind:this={tipEl}
+    onmouseenter={() => clearTimeout(hideTimer)}
+    onmouseleave={scheduleHide}
+    onfocusin={() => clearTimeout(hideTimer)}
+    onfocusout={scheduleHide}
   >
     {@html tipHtml}
   </div>
-{/if}
-
-{#if notesInView && hasSpot}
-  <button type="button" class="footnote-return" title={returnLabel} onclick={backToText}>
-    <ArrowUpIcon />
-    <span>{returnLabel}</span>
-  </button>
 {/if}
 
 <style>
   .footnote-tip {
     position: fixed;
     z-index: 960;
+    width: max-content;
     max-width: min(22rem, calc(100vw - 1rem));
     max-height: min(70vh, 22rem);
-    overflow: hidden;
-    padding: 0.6rem 0.8rem;
+    overflow: auto;
+    padding: 0.75rem 0.9rem;
     border: 1px solid var(--rule);
     border-radius: 8px;
     background: var(--bg);
     color: var(--fg);
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
     font-family: var(--sans);
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     line-height: 1.5;
     text-align: left;
     overflow-wrap: anywhere;
     opacity: 0;
-    pointer-events: none;
     transition: opacity 0.12s ease;
   }
 
-  .footnote-tip.is-visible {
-    opacity: 1;
-  }
-
-  .footnote-tip :global(p) {
-    margin: 0;
-  }
-
-  .footnote-tip :global(a) {
-    color: var(--link);
-  }
-
-  /* Kept beside the theme switch: the header is long gone by the time a reader
-     is down in the notes. */
-  .footnote-return {
-    position: fixed;
-    top: 1rem;
-    left: 1.75rem;
-    z-index: 900;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.4rem 0.7rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--bg);
-    color: var(--text-muted);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-    font-family: var(--sans);
-    font-size: 0.75rem;
-    line-height: 1;
-    cursor: pointer;
-    opacity: 0.85;
-    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .footnote-return:hover {
-    opacity: 1;
-    color: var(--fg);
-    border-color: var(--fg);
-  }
-
-  .footnote-return:focus-visible {
-    outline: 2px solid var(--link);
-    outline-offset: 2px;
-  }
-
-  .footnote-return :global(svg) {
-    width: 0.85rem;
-    height: 0.85rem;
-  }
+  .footnote-tip.is-visible { opacity: 1; }
+  .footnote-tip :global(p) { margin: 0; }
+  .footnote-tip :global(p + p) { margin-top: 0.6rem; }
+  .footnote-tip :global(a) { color: var(--link); }
 
   @media (prefers-reduced-motion: reduce) {
-    .footnote-tip,
-    .footnote-return {
-      transition: none;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .footnote-return {
-      top: 0.5rem;
-      left: 0.5rem;
-    }
+    .footnote-tip { transition: none; }
   }
 </style>
