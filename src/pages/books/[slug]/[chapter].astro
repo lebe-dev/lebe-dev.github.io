@@ -91,7 +91,6 @@ const readingLabels = {
     </header>
 
     <ChapterBody
-      client:idle
       blocks={body}
       termHits={hits}
       glossary={entry.data.glossary}
@@ -154,6 +153,83 @@ const readingLabels = {
     </footer>
   </article>
 </BaseLayout>
+
+<script>
+  const chapter = document.querySelector<HTMLElement>('.chapter');
+  const tooltip = chapter?.querySelector<HTMLElement>('[data-chapter-tooltip]');
+
+  if (chapter && tooltip) {
+    const title = tooltip.querySelector('strong')!;
+    const text = tooltip.querySelector('span')!;
+    let active: HTMLElement | null = null;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const triggerFor = (target: EventTarget | null) =>
+      target instanceof Element ? target.closest<HTMLElement>('[data-chapter-term]') : null;
+
+    const hide = () => {
+      clearTimeout(timer);
+      active?.removeAttribute('data-active');
+      active = null;
+      tooltip.hidden = true;
+    };
+
+    const show = (trigger: HTMLElement) => {
+      hide();
+      const definition = document.getElementById(trigger.getAttribute('aria-describedby') ?? '');
+      if (!definition) return;
+
+      active = trigger;
+      trigger.setAttribute('data-active', '');
+      title.textContent = definition.previousElementSibling?.textContent ?? '';
+      text.textContent = definition.textContent;
+      tooltip.hidden = false;
+
+      const rect = trigger.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = tooltip;
+      const centered = rect.left + (rect.width - width) / 2;
+      const rightEdge = document.documentElement.clientWidth - width - 12;
+      const left = Math.min(Math.max(12, centered), rightEdge);
+      const top = rect.top - height - 6;
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top >= 12 ? top : rect.bottom + 6}px`;
+    };
+
+    chapter.addEventListener('pointerover', (event) => {
+      if (event.pointerType === 'touch') return;
+      const trigger = triggerFor(event.target);
+      if (!trigger) return;
+      clearTimeout(timer);
+      if (trigger !== active) timer = setTimeout(() => show(trigger), 150);
+    });
+    chapter.addEventListener('pointerout', (event) => {
+      if (event.pointerType === 'touch' || !triggerFor(event.target)) return;
+      clearTimeout(timer);
+      if (active && document.activeElement !== active) timer = setTimeout(hide, 150);
+    });
+    tooltip.addEventListener('pointerenter', () => clearTimeout(timer));
+    tooltip.addEventListener('pointerleave', () => {
+      if (document.activeElement !== active) timer = setTimeout(hide, 150);
+    });
+    chapter.addEventListener('focusin', (event) => {
+      const trigger = triggerFor(event.target);
+      if (trigger?.matches(':focus-visible')) show(trigger);
+    });
+    chapter.addEventListener('focusout', (event) => {
+      if (active && triggerFor(event.target) === active) hide();
+    });
+    document.addEventListener('click', (event) => {
+      const trigger = triggerFor(event.target);
+      if (trigger) show(trigger);
+      else hide();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') hide();
+    });
+    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('resize', hide);
+  }
+</script>
 
 <style>
   :global(main:has(.chapter)) {

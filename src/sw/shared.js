@@ -83,7 +83,9 @@ export const classifyAsset = (url) => {
   }
   // Checked before /subtitles/, which is both a page and a directory of files.
   if (url.endsWith('/') || url.endsWith('.html')) return 'page';
-  if (url.startsWith('/images/') || url.startsWith('/subtitles/')) return 'media';
+  if (url.startsWith('/images/') || url.startsWith('/subtitles/') || url.startsWith('/transcripts/')) {
+    return 'media';
+  }
   return 'skip';
 };
 
@@ -103,8 +105,8 @@ export const allEntries = (manifest) => [...manifest.shell, ...manifest.pages, .
 export const offlinePagePath = (lang) => `/${lang}/offline/`;
 
 /**
- * What "save the whole site" means for one locale: the shell, the media and
- * the pages of that locale plus the ones shared by all locales.
+ * The resources needed to use one locale offline, including transcripts
+ * other than the one embedded in each episode page.
  * @param {OfflineManifest} manifest
  * @param {string} lang
  * @returns {{ entries: ManifestEntry[], bytes: number }}
@@ -114,7 +116,15 @@ export const planSync = (manifest, lang) => {
     const pageLang = langFromPath(entry.url, manifest.langs);
     return pageLang === null || pageLang === lang;
   });
-  const entries = [...manifest.shell, ...pages, ...manifest.media];
+  const mediaUrls = new Set(manifest.media.map(({ url }) => url));
+  const media = manifest.media.filter(({ url }) => {
+    if (!url.startsWith('/transcripts/')) return true;
+    const directory = url.slice(0, url.lastIndexOf('/') + 1);
+    const localized = `${directory}${lang}.json`;
+    const embedded = mediaUrls.has(localized) ? localized : `${directory}en.json`;
+    return url !== embedded;
+  });
+  const entries = [...manifest.shell, ...pages, ...media];
   return { entries, bytes: entries.reduce((total, entry) => total + entry.size, 0) };
 };
 

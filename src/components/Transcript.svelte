@@ -3,30 +3,17 @@
   import { Tooltip as TooltipPrimitive } from 'bits-ui';
   import * as Tooltip from '$lib/components/ui/tooltip';
   import { formatTimecode, segmentId } from '$lib/podcastTimecode';
-  import { hitsBySegment, splitSegment, type TermHit } from '$lib/podcastTerms';
+  import { hitsBySegment, splitSegment } from '$lib/podcastTerms';
   import ReadingProgress from './ReadingProgress.svelte';
   import { podcastTarget } from '$lib/readingProgress';
-
-  interface Segment {
-    start: string;
-    end: string;
-    speaker: string;
-    text: string;
-  }
-
-  interface GlossaryEntry {
-    term: string;
-    definition: string;
-  }
+  import type { TranscriptContent } from '$lib/podcasts';
 
   let {
-    titles,
-    transcripts,
-    glossaries,
-    termHits,
+    initialContent,
     langNames,
     initial,
     switchLabel,
+    switchError,
     timecodeLabel,
     glossaryLabel,
     guest,
@@ -35,13 +22,11 @@
     slug,
     readingLabels,
   }: {
-    titles: Record<string, string>;
-    transcripts: Record<string, Segment[]>;
-    glossaries: Record<string, GlossaryEntry[]>;
-    termHits: Record<string, TermHit[]>;
+    initialContent: TranscriptContent;
     langNames: Record<string, string>;
     initial: string;
     switchLabel: string;
+    switchError: string;
     timecodeLabel: string;
     glossaryLabel: string;
     guest?: string;
@@ -60,18 +45,21 @@
 
   // One tooltip instance shared by every highlighted word: an episode can carry
   // 150 occurrences, and each would otherwise bring its own floating layer.
-  const tether = TooltipPrimitive.createTether<GlossaryEntry>();
+  const tether = TooltipPrimitive.createTether<TranscriptContent['glossary'][number]>();
 
   const STORAGE_KEY = 'podcast-transcript-lang';
 
-  const langs = Object.keys(transcripts);
+  const langs = Object.keys(langNames);
+  const loaded = new Map([[initial, initialContent]]);
 
   let current = $state(initial);
-  const segments = $derived(transcripts[current] ?? []);
-  // Only some languages of some episodes carry one; the section is skipped otherwise.
-  const glossary = $derived(glossaries[current] ?? []);
-  // Where those terms sit in the text, precomputed by `just glossary`.
-  const hits = $derived(hitsBySegment(termHits[current] ?? []));
+  let content = $state.raw(initialContent);
+  let pending = $state<string | null>(null);
+  let failed = $state(false);
+  let request = 0;
+  const segments = $derived(content.segments);
+  const glossary = $derived(content.glossary);
+  const hits = $derived(hitsBySegment(content.termHits));
   // The position is per transcript language — the two languages are two
   // different texts — while "read" belongs to the episode as a whole.
   const reading = $derived(podcastTarget(slug, current));
@@ -93,19 +81,50 @@
   onMount(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored && stored in transcripts) current = stored;
+      if (stored && langs.includes(stored) && stored !== current) void select(stored, false);
     } catch {}
   });
 
-  const select = (lang: string) => {
-    current = lang;
+  const rememberLanguage = (lang: string) => {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {}
   };
+
+  const select = async (lang: string, remember = true) => {
+    if (pending === lang) return;
+    const attempt = ++request;
+    failed = false;
+    pending = null;
+    if (lang === current) {
+      if (remember) rememberLanguage(lang);
+      return;
+    }
+
+    let next = loaded.get(lang);
+    if (!next) {
+      pending = lang;
+      try {
+        const response = await fetch(`/transcripts/${slug}/${lang}.json`);
+        if (!response.ok) throw new Error(`Transcript request failed: ${response.status}`);
+        next = (await response.json()) as TranscriptContent;
+        loaded.set(lang, next);
+      } catch {
+        if (request === attempt) failed = remember;
+        return;
+      } finally {
+        if (request === attempt) pending = null;
+      }
+      if (request !== attempt) return;
+    }
+
+    content = next;
+    current = lang;
+    if (remember) rememberLanguage(lang);
+  };
 </script>
 
-<h1 lang={current}>{titles[current] ?? ''}</h1>
+<h1 lang={current}>{content.title}</h1>
 
 <!-- Always rendered: the read toggle lives here even when an episode has no
      guest, no glossary and a single transcript language. -->
@@ -131,14 +150,15 @@
     />
 
     {#if langs.length > 1}
-      <div class="lang-switch" role="group" aria-label={switchLabel}>
+      <div class="lang-switch" role="group" aria-label={switchLabel} aria-busy={pending !== null}>
         {#each langs as lang (lang)}
           <button
             type="button"
             lang={lang}
             class:active={lang === current}
             aria-pressed={lang === current}
-            onclick={() => select(lang)}
+            aria-disabled={lang === pending}
+            onclick={() => void select(lang)}
           >
             {langNames[lang] ?? lang}
           </button>
@@ -147,6 +167,10 @@
     {/if}
   </div>
 </div>
+
+{#if failed}
+  <p class="switch-error" role="status">{switchError}</p>
+{/if}
 
 <Tooltip.Provider delayDuration={150} disableCloseOnTriggerClick>
   <Tooltip.Root {tether}>
@@ -290,6 +314,15 @@
   .lang-switch button.active {
     background: var(--rule);
     color: var(--fg);
+  }
+
+  .lang-switch button[aria-disabled='true'] {
+    cursor: progress;
+  }
+
+  .switch-error {
+    font: 0.85rem var(--sans);
+    color: var(--text-muted);
   }
 
   .lang-switch button:focus-visible {

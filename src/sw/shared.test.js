@@ -118,7 +118,11 @@ describe('classifyAsset', () => {
   });
 
   it('classifies images as media', () => {
-    expect(classifyAsset('/images/blog-light-banner.png')).toBe('media');
+    expect(classifyAsset('/images/blog-light-banner.webp')).toBe('media');
+  });
+
+  it('includes alternate transcript data in the offline media cache', () => {
+    expect(classifyAsset('/transcripts/deconstructing-yourself-15/ru.json')).toBe('media');
   });
 
   it('skips source maps, which exist for Sentry rather than for readers', () => {
@@ -153,6 +157,15 @@ describe('planSync', () => {
     const urls = planSync(manifest(), 'de').entries.map((e) => e.url);
     expect(urls).not.toContain('/ru/');
     expect(urls).not.toContain('/en/');
+  });
+
+  it('saves only the transcript languages not embedded in the locale pages', () => {
+    const english = entry('/transcripts/episode/en.json');
+    const russian = entry('/transcripts/episode/ru.json');
+    const data = manifest({ media: [english, russian] });
+
+    expect(planSync(data, 'ru').entries.slice(-1)).toEqual([english]);
+    expect(planSync(data, 'de').entries.slice(-1)).toEqual([russian]);
   });
 });
 

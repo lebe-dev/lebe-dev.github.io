@@ -68,6 +68,23 @@ export const getTranscript = (slug: string, lang: TranscriptLang): Transcript | 
 export const getTermHits = (slug: string, lang: TranscriptLang): TermHit[] =>
   termHits.get(`${slug}.${lang}`) ?? [];
 
+export interface TranscriptContent {
+  title: string;
+  segments: Omit<TranscriptSegment, 'end'>[];
+  glossary: Pick<GlossaryEntry, 'term' | 'definition'>[];
+  termHits: TermHit[];
+}
+
+export const getTranscriptContent = (slug: string, lang: TranscriptLang): TranscriptContent => {
+  const { title, transcript, glossary = [] } = getTranscript(slug, lang)!;
+  return {
+    title,
+    segments: transcript.map(({ start, speaker, text }) => ({ start, speaker, text })),
+    glossary: glossary.map(({ term, definition }) => ({ term, definition })),
+    termHits: getTermHits(slug, lang),
+  };
+};
+
 /** Transcript languages actually present on disk for an episode, in a stable order. */
 export const availableLangs = (slug: string): TranscriptLang[] =>
   transcriptLangs.filter((lang) => transcripts.has(`${slug}.${lang}`));

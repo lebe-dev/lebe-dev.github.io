@@ -95,8 +95,7 @@ const subtitleEntries: HomeEntry[] = [...subtitles]
   }));
 ---
 <BaseLayout lang={lang} resetVisited>
-  <img class="home-banner home-banner--light" src="/images/blog-light-banner.png" alt="" aria-hidden="true" />
-  <img class="home-banner home-banner--dark" src="/images/blog-dark-banner.png" alt="" aria-hidden="true" />
+  <div class="home-banner" aria-hidden="true"></div>
   <section aria-labelledby="posts-heading">
     <h2 id="posts-heading" class="section-title">
       {t('section.posts')}

@@ -603,29 +603,21 @@ main:has(> .home-banner) {
 }
 
 .home-banner {
-  display: block;
-  width: 100%;
-  height: auto;
+  aspect-ratio: 1872 / 236;
   margin: 0 0 1rem;
+  background: url('/images/blog-light-banner.webp') center / cover no-repeat;
+}
+
+:root.dark .home-banner {
+  aspect-ratio: 1900 / 250;
+  background-image: url('/images/blog-dark-banner.webp');
 }
 
 @media (max-width: 767px) {
-  .home-banner {
+  .home-banner,
+  :root.dark .home-banner {
     aspect-ratio: 1872 / 472;
-    object-fit: cover;
   }
-}
-
-.home-banner--dark {
-  display: none;
-}
-
-:root.dark .home-banner--light {
-  display: none;
-}
-
-:root.dark .home-banner--dark {
-  display: block;
 }
 
 .section-title {

@@ -7,8 +7,8 @@ import { podcasts } from '../../../data/podcasts';
 import {
   availableLangs,
   formatTimecode,
-  getTermHits,
   getTranscript,
+  getTranscriptContent,
   originalUrl,
   preferredLang,
   transcriptDuration,
@@ -29,23 +29,7 @@ const episode = podcasts.find((e) => e.slug === slug)!;
 const langs = availableLangs(slug);
 const initial = preferredLang(lang, langs)!;
 
-const titles = Object.fromEntries(langs.map((l) => [l, getTranscript(slug, l)!.title]));
-const transcripts = Object.fromEntries(
-  langs.map((l) => [l, getTranscript(slug, l)!.transcript]),
-);
-const glossaries = Object.fromEntries(
-  langs.flatMap((l) => {
-    const glossary = getTranscript(slug, l)!.glossary;
-    return glossary?.length ? [[l, glossary] as const] : [];
-  }),
-);
-// Positions of those terms inside the transcript, precomputed by `just glossary`.
-const termHits = Object.fromEntries(
-  langs.flatMap((l) => {
-    const hits = getTermHits(slug, l);
-    return hits.length ? [[l, hits] as const] : [];
-  }),
-);
+const content = getTranscriptContent(slug, initial);
 const langNames = Object.fromEntries(langs.map((l) => [l, languages[l]]));
 
 const duration = transcriptDuration(getTranscript(slug, initial)!);
@@ -57,8 +41,8 @@ const onlyOneLang =
 ---
 <BaseLayout
   lang={lang}
-  title={titles[initial]}
-  description={`${episode.podcast}${episode.episode !== undefined ? ` #${episode.episode}` : ''} — ${titles[initial]}`}
+  title={content.title}
+  description={`${episode.podcast}${episode.episode !== undefined ? ` #${episode.episode}` : ''} — ${content.title}`}
   minimalHeader
   backHref={`/${lang}/podcasts/?show=${encodeURIComponent(episode.podcast)}`}
   themeDock
@@ -73,13 +57,11 @@ const onlyOneLang =
 
     <Transcript
       client:load
-      titles={titles}
-      transcripts={transcripts}
-      glossaries={glossaries}
-      termHits={termHits}
+      initialContent={content}
       langNames={langNames}
       initial={initial}
       switchLabel={t('podcasts.transcriptLang')}
+      switchError={t('podcasts.transcriptLoadError')}
       timecodeLabel={t('podcasts.copyTimecode')}
       glossaryLabel={t('podcasts.glossary')}
       guest={guest}

@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { Tooltip as TooltipPrimitive } from 'bits-ui';
-  import * as Tooltip from '$lib/components/ui/tooltip';
   import { hitsBySegment, splitSegment, type TermHit } from '$lib/podcastTerms';
   import { splitEmphasis, type Block } from '$lib/bookBlocks';
 
@@ -19,56 +17,35 @@
 
   const { blocks, termHits, glossary, glossaryLabel }: Props = $props();
 
-  // One tooltip serves every term on the page — see Transcript.svelte, which
-  // does the same for a transcript. A floating layer per occurrence would be
-  // hundreds of them in a long chapter.
-  const tether = TooltipPrimitive.createTether<GlossaryEntry>();
-  const hits = $derived(hitsBySegment(termHits));
+  const hits = hitsBySegment(termHits);
 </script>
 
-<Tooltip.Provider delayDuration={150} disableCloseOnTriggerClick>
-  <Tooltip.Root {tether}>
-    {#snippet children({ payload })}
-      {#if payload}
-        <Tooltip.Content
-          sideOffset={6}
-          collisionPadding={12}
-          class="block max-w-[min(24rem,calc(100vw-1.5rem))] rounded-md border border-primary/80 bg-popover px-3 py-2 text-left font-sans text-[0.8rem] leading-snug text-popover-foreground shadow-lg"
-          arrowClasses="bg-popover fill-popover border-b border-r border-primary/80"
-        >
-          <strong class="block font-semibold">{payload.term}</strong>
-          {payload.definition}
-        </Tooltip.Content>
-      {/if}
-    {/snippet}
-  </Tooltip.Root>
+<!-- Keep this inline so highlighted terms and emphasis preserve the original text spacing. -->
+{#snippet blockText(text: string, index: number)}{#each splitSegment(text, hits.get(index) ?? []) as part}{#if part.term !== undefined && glossary[part.term]}<button type="button" class="term" data-chapter-term aria-describedby={`chapter-definition-${part.term}`}>{part.text}</button>{:else}{#each splitEmphasis(part.text) as run}{#if run.em}<em>{run.text}</em>{:else}{run.text}{/if}{/each}{/if}{/each}{/snippet}
 
-  <!-- The three block kinds repeat the same inner markup. It is written out
-       three times rather than through a snippet because the parts have to stay
-       on one line: a newline between them renders as a space and pulls the
-       sentence apart. -->
-  <div class="chapter-body">
-    {#each blocks as block, i (i)}
-      {@const parts = splitSegment(block.text, hits.get(i) ?? [])}
-      {#if block.kind === 'h2'}
-        <h2 class="chapter-h2">{#each parts as part, p (p)}{#if part.term !== undefined && glossary[part.term]}<Tooltip.Trigger {tether} id={`b${i}-t${p}`} payload={glossary[part.term]} onclick={() => tether.open(`b${i}-t${p}`)}>{#snippet child({ props })}{@const { type, ...attrs } = props}<span {...attrs} role="button" class="term">{part.text}</span>{/snippet}</Tooltip.Trigger>{:else}{#each splitEmphasis(part.text) as run, r (r)}{#if run.em}<em>{run.text}</em>{:else}{run.text}{/if}{/each}{/if}{/each}</h2>
-      {:else if block.kind === 'quote'}
-        <blockquote><p>{#each parts as part, p (p)}{#if part.term !== undefined && glossary[part.term]}<Tooltip.Trigger {tether} id={`b${i}-t${p}`} payload={glossary[part.term]} onclick={() => tether.open(`b${i}-t${p}`)}>{#snippet child({ props })}{@const { type, ...attrs } = props}<span {...attrs} role="button" class="term">{part.text}</span>{/snippet}</Tooltip.Trigger>{:else}{#each splitEmphasis(part.text) as run, r (r)}{#if run.em}<em>{run.text}</em>{:else}{run.text}{/if}{/each}{/if}{/each}</p></blockquote>
-      {:else}
-        <p>{#each parts as part, p (p)}{#if part.term !== undefined && glossary[part.term]}<Tooltip.Trigger {tether} id={`b${i}-t${p}`} payload={glossary[part.term]} onclick={() => tether.open(`b${i}-t${p}`)}>{#snippet child({ props })}{@const { type, ...attrs } = props}<span {...attrs} role="button" class="term">{part.text}</span>{/snippet}</Tooltip.Trigger>{:else}{#each splitEmphasis(part.text) as run, r (r)}{#if run.em}<em>{run.text}</em>{:else}{run.text}{/if}{/each}{/if}{/each}</p>
-      {/if}
-    {/each}
-  </div>
-</Tooltip.Provider>
+<div class="chapter-body">
+  {#each blocks as block, i}
+    {#if block.kind === 'h2'}
+      <h2 class="chapter-h2">{@render blockText(block.text, i)}</h2>
+    {:else if block.kind === 'quote'}
+      <blockquote><p>{@render blockText(block.text, i)}</p></blockquote>
+    {:else}
+      <p>{@render blockText(block.text, i)}</p>
+    {/if}
+  {/each}
+</div>
 
 {#if glossary.length > 0}
+  <div class="chapter-tooltip" data-chapter-tooltip hidden aria-hidden="true">
+    <strong></strong><span></span>
+  </div>
   <section class="glossary" aria-labelledby="glossary-heading">
     <h2 id="glossary-heading">{glossaryLabel}</h2>
     <dl>
-      {#each glossary as entry (entry.term)}
+      {#each glossary as entry, i (entry.term)}
         <div class="glossary-entry">
           <dt>{entry.term}</dt>
-          <dd>{entry.definition}</dd>
+          <dd id={`chapter-definition-${i}`}>{entry.definition}</dd>
         </div>
       {/each}
     </dl>
@@ -100,14 +77,21 @@
   /* Quiet enough to read straight through, findable when looked for — the same
      mark a transcript uses. */
   .term {
+    appearance: none;
+    display: inline;
+    padding: 0;
+    border: 0;
     border-bottom: 1px dotted var(--text-muted);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
     cursor: help;
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
   .term:hover,
-  .term[data-state='instant-open'],
-  .term[data-state='delayed-open'] {
+  .term[data-active] {
     border-bottom-color: var(--link);
     background-color: color-mix(in srgb, var(--link) 8%, transparent);
   }
@@ -116,6 +100,25 @@
     outline: 2px solid var(--link);
     outline-offset: 2px;
     border-radius: 2px;
+  }
+
+  .chapter-tooltip {
+    position: fixed;
+    z-index: 50;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(24rem, calc(100vw - 1.5rem));
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.375rem;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+    font: 0.8rem/1.375 var(--sans);
+  }
+
+  .chapter-tooltip strong {
+    display: block;
   }
 
   .glossary {
