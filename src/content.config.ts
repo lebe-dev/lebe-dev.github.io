@@ -77,10 +77,10 @@ const articles = defineCollection({
     originalLang: z.string().default('en'),
     author: z.string(),
     authorUrl: z.string().url().optional(),
-    // The original. Every article page links to it, at the top and the bottom.
+    // Linked from the article credits.
     sourceUrl: z.string().url(),
-    // The original's own publication date, and the date the translation went up.
-    publishedAt: z.coerce.date(),
+    // Some originals give only a publication month.
+    publishedAt: z.union([z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), z.coerce.date()]),
     translatedAt: z.coerce.date(),
     translatedWith: z.string().optional(),
     draft: z.boolean().default(false),

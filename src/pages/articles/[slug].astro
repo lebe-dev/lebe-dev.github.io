@@ -2,10 +2,10 @@
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
+import { articlePublicationDate } from '../../lib/articles';
 import { getArticles } from '../../lib/blog';
 import { linkHost } from '../../lib/books';
 import { articleTarget } from '../../lib/readingProgress';
-import { formatDateRu, formatDateSpoken, toDateAttr } from '../../lib/subtitles';
 import { getReadingStats } from '../../i18n/utils';
 
 export const getStaticPaths = (async () =>
@@ -19,7 +19,7 @@ const { data } = entry;
 const { Content, headings } = await render(entry);
 const stats = getReadingStats(entry.body ?? '');
 const host = linkHost(data.sourceUrl);
-const published = data.publishedAt;
+const published = articlePublicationDate(data.publishedAt);
 ---
 <PostLayout
   lang="ru"
@@ -48,9 +48,9 @@ const published = data.publishedAt;
       >«{data.originalTitle}»<span class="visually-hidden" lang="ru"> — {host}, откроется в новой вкладке</span></a>{' '}
       {data.authorUrl
         ? <a href={data.authorUrl} lang={data.originalLang} target="_blank" rel="noopener">{data.author}</a>
-        : <span lang={data.originalLang}>{data.author}</span>},{' '}
-      <span class="visually-hidden">опубликованной {formatDateSpoken(published)}.</span>
-      <time datetime={toDateAttr(published)} aria-hidden="true">{formatDateRu(published)}</time><span aria-hidden="true">.</span>
+        : <span lang={data.originalLang}>{data.author}</span>}
+      <span class="visually-hidden">. Дата публикации оригинала — {published.spoken}.</span>
+      <span aria-hidden="true">, <time datetime={published.attr}>{published.text}</time>.</span>
     </p>
     {data.translatedWith && (
       <p class="muted">Переведено с помощью {data.translatedWith}.</p>
@@ -58,15 +58,6 @@ const published = data.publishedAt;
   </div>
 
   <Content />
-
-  <p class="article-source">
-    Оригинал:{' '}
-    <a href={data.sourceUrl} hreflang={data.originalLang} target="_blank" rel="noopener">
-      <span lang={data.originalLang}>{data.author}, «{data.originalTitle}»</span>
-      <span class="visually-hidden"> — {host}, откроется в новой вкладке</span>
-    </a>{' '}
-    <span aria-hidden="true">({host})</span>
-  </p>
 </PostLayout>
 
 <style>
@@ -95,18 +86,5 @@ const published = data.publishedAt;
 
   .article-credits time {
     font-variant-numeric: tabular-nums;
-  }
-
-  .article-source {
-    font-family: var(--sans);
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin-top: 2rem;
-  }
-
-  @media (prefers-contrast: more) {
-    .article-source {
-      color: var(--fg);
-    }
   }
 </style>

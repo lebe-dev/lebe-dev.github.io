@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingMarks from '../../components/ReadingMarks.astro';
 import { getArticles } from '../../lib/blog';
-import { articleHref, sortArticles } from '../../lib/articles';
+import { articleHref, articlePublicationDate, sortArticles } from '../../lib/articles';
 import { articleTarget } from '../../lib/readingProgress';
 import { formatDateRu, formatDateSpoken, toDateAttr } from '../../lib/subtitles';
 
@@ -13,9 +13,7 @@ const entries = sortArticles(await getArticles()).map((entry) => {
     href: articleHref(entry.id),
     readId: articleTarget(entry.id).readId,
     ...data,
-    publishedAttr: toDateAttr(data.publishedAt),
-    publishedText: formatDateRu(data.publishedAt),
-    publishedSpoken: formatDateSpoken(data.publishedAt),
+    published: articlePublicationDate(data.publishedAt),
     addedAttr: toDateAttr(data.translatedAt),
     addedText: formatDateRu(data.translatedAt),
     addedSpoken: formatDateSpoken(data.translatedAt),
@@ -51,9 +49,9 @@ const entries = sortArticles(await getArticles()).map((entry) => {
           <p class="article-meta">
             <span lang={article.originalLang}>{article.author}</span>
             <span>
-              <span class="visually-hidden">Оригинал опубликован {article.publishedSpoken}.</span>
-              <span aria-hidden="true" title={`Оригинал опубликован ${article.publishedSpoken}`}>
-                оригинал: <time datetime={article.publishedAttr}>{article.publishedText}</time>
+              <span class="visually-hidden">Дата публикации оригинала — {article.published.spoken}.</span>
+              <span aria-hidden="true" title={`Дата публикации оригинала — ${article.published.spoken}`}>
+                оригинал: <time datetime={article.published.attr}>{article.published.text}</time>
               </span>
             </span>
             <span class="article-added">
