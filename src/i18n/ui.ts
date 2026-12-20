@@ -39,23 +39,23 @@ export const ui = {
       "Hi. I'm Eugene, a developer and open source enthusiast. I write about software, tools I build, and things I learn along the way.",
     'projects.soika.title': 'soika',
     'projects.soika.description':
-      'A lightweight, Sentry-compatible error tracker for collecting and triaging application errors.',
+      'A super fast and lightweight Sentry alternative, compatible with its SDKs.',
     'projects.soika.cta': 'View on GitHub',
     'projects.unison.title': 'Unison',
     'projects.unison.description':
-      'Moves clipboard text, images, and files between your own devices over the local network — no account or cloud service.',
+      'Clipboard and file sharing between Linux, Windows, Android, and macOS.',
     'projects.unison.cta': 'View on GitHub',
     'projects.vboard.title': 'V-Board',
     'projects.vboard.description':
-      'A fast and flexible Android keyboard with voice input, LLM support, and no telemetry by default.',
+      'A fast and flexible Android keyboard with voice input and LLM support.',
     'projects.vboard.cta': 'View on GitHub',
     'projects.deepreader.title': 'Deep Reader',
     'projects.deepreader.description':
-      'An app for reading English articles with AI-assisted translation tuned to your CEFR level.',
+      'Read English articles, with AI hints for difficult words and translation tuned to your CEFR level.',
     'projects.deepreader.cta': 'View on GitHub',
     'projects.pw.title': 'PW',
     'projects.pw.description':
-      'A secure secret-sharing service with end-to-end encryption — all data is encrypted in the browser.',
+      'Secure secret sharing with end-to-end encryption — all data is encrypted in the browser.',
     'projects.pw.cta': 'View on GitHub',
     'projects.transmitter.title': 'Transmitter',
     'projects.transmitter.description':
@@ -211,23 +211,23 @@ export const ui = {
       'Привет. Я Евгений, разработчик open source и энтузиаст. Пишу обо всём, что волнует.',
     'projects.soika.title': 'soika',
     'projects.soika.description':
-      'Лёгкий Sentry-совместимый трекер ошибок для сбора и разбора ошибок приложений.',
+      'Супер быстрая и лёгкая альтернатива для Sentry, совместима с SDK.',
     'projects.soika.cta': 'Открыть на GitHub',
     'projects.unison.title': 'Unison',
     'projects.unison.description':
-      'Переносит буфер обмена, изображения и файлы между вашими устройствами по локальной сети — без аккаунта и облачного сервиса.',
+      'Обмен буфера и файлов между Linux, Windows, Android и MacOS.',
     'projects.unison.cta': 'Открыть на GitHub',
     'projects.vboard.title': 'V-Board',
     'projects.vboard.description':
-      'Быстрая и гибкая клавиатура для Android с голосовым вводом, поддержкой LLM и без телеметрии по умолчанию.',
+      'Быстрая и гибкая клавиатура для Android с голосовым вводом и поддержкой LLM.',
     'projects.vboard.cta': 'Открыть на GitHub',
     'projects.deepreader.title': 'Deep Reader',
     'projects.deepreader.description':
-      'Приложение для чтения статей на английском с AI-переводом, подстроенным под ваш уровень владения языком (CEFR).',
+      'Чтение статей на английском, сложные слова подсказывает ИИ, а перевод подстраивается под ваш уровень владения языком (CEFR).',
     'projects.deepreader.cta': 'Открыть на GitHub',
     'projects.pw.title': 'PW',
     'projects.pw.description':
-      'Сервис безопасного обмена секретами со сквозным шифрованием — все данные шифруются прямо в браузере.',
+      'Безопасный обмен секретами со сквозным шифрованием — все данные шифруются прямо в браузере.',
     'projects.pw.cta': 'Открыть на GitHub',
     'projects.transmitter.title': 'Transmitter',
     'projects.transmitter.description':
@@ -383,23 +383,23 @@ export const ui = {
       'Hola. Soy Eugene, desarrollador y entusiasta del open source. Escribo sobre software, herramientas que construyo y cosas que aprendo por el camino.',
     'projects.soika.title': 'soika',
     'projects.soika.description':
-      'Un rastreador de errores ligero y compatible con Sentry para recopilar y clasificar errores de aplicaciones.',
+      'Una alternativa a Sentry súper rápida y ligera, compatible con sus SDK.',
     'projects.soika.cta': 'Ver en GitHub',
     'projects.unison.title': 'Unison',
     'projects.unison.description':
-      'Mueve el portapapeles, imágenes y archivos entre tus propios dispositivos por la red local, sin cuenta ni servicio en la nube.',
+      'Intercambio de portapapeles y archivos entre Linux, Windows, Android y macOS.',
     'projects.unison.cta': 'Ver en GitHub',
     'projects.vboard.title': 'V-Board',
     'projects.vboard.description':
-      'Un teclado rápido y flexible para Android con entrada de voz, soporte de LLM y sin telemetría por defecto.',
+      'Un teclado rápido y flexible para Android con entrada de voz y soporte de LLM.',
     'projects.vboard.cta': 'Ver en GitHub',
     'projects.deepreader.title': 'Deep Reader',
     'projects.deepreader.description':
-      'Una aplicación para leer artículos en inglés con traducción asistida por IA adaptada a tu nivel CEFR.',
+      'Lee artículos en inglés: la IA sugiere palabras difíciles y adapta la traducción a tu nivel CEFR.',
     'projects.deepreader.cta': 'Ver en GitHub',
     'projects.pw.title': 'PW',
     'projects.pw.description':
-      'Un servicio seguro para compartir secretos con cifrado de extremo a extremo — todos los datos se cifran en el navegador.',
+      'Intercambio seguro de secretos con cifrado de extremo a extremo — todos los datos se cifran en el navegador.',
     'projects.pw.cta': 'Ver en GitHub',
     'projects.transmitter.title': 'Transmitter',
     'projects.transmitter.description':
@@ -556,23 +556,23 @@ export const ui = {
       '你好，我是 Eugene，一名开发者，也是开源爱好者。我会写一些关于软件、我开发的工具，以及在过程中学到的东西。',
     'projects.soika.title': 'soika',
     'projects.soika.description':
-      '轻量级、兼容 Sentry 的错误追踪器，用于收集和分拣应用错误。',
+      '超快、轻量的 Sentry 替代品，兼容其 SDK。',
     'projects.soika.cta': '在 GitHub 上查看',
     'projects.unison.title': 'Unison',
     'projects.unison.description':
-      '通过本地网络在您自己的设备之间传输剪贴板、图片和文件，无需账号或云服务。',
+      '在 Linux、Windows、Android 和 macOS 之间共享剪贴板和文件。',
     'projects.unison.cta': '在 GitHub 上查看',
     'projects.vboard.title': 'V-Board',
     'projects.vboard.description':
-      '快速灵活的 Android 键盘，支持语音输入和 LLM，默认不收集遥测数据。',
+      '快速灵活的 Android 键盘，支持语音输入和 LLM。',
     'projects.vboard.cta': '在 GitHub 上查看',
     'projects.deepreader.title': 'Deep Reader',
     'projects.deepreader.description':
-      '一个应用，帮助你阅读英语文章，并根据你的 CEFR 水平提供部分 AI 辅助翻译。',
+      '阅读英语文章：AI 提示难词，并根据你的 CEFR 水平调整翻译。',
     'projects.deepreader.cta': '在 GitHub 上查看',
     'projects.pw.title': 'PW',
     'projects.pw.description':
-      '一个采用端到端加密的安全密钥分享服务——所有数据都在浏览器中加密。',
+      '端到端加密的安全密钥分享——所有数据都在浏览器中加密。',
     'projects.pw.cta': '在 GitHub 上查看',
     'projects.transmitter.title': 'Transmitter',
     'projects.transmitter.description':
@@ -726,23 +726,23 @@ export const ui = {
       'こんにちは。私は開発者で、オープンソース愛好家の Eugene です。作っているソフトウェアやツール、その過程で学んだことについて書いています。',
     'projects.soika.title': 'soika',
     'projects.soika.description':
-      'Sentry 互換の軽量なエラートラッカー。アプリのエラーを収集してトリアージします。',
+      'Sentry の超高速で軽量な代替品。SDK と互換性があります。',
     'projects.soika.cta': 'GitHub で見る',
     'projects.unison.title': 'Unison',
     'projects.unison.description':
-      'クリップボード、画像、ファイルをローカルネットワーク経由で自分のデバイス間で共有。アカウントもクラウドサービスも不要です。',
+      'Linux、Windows、Android、macOS 間でクリップボードとファイルを共有。',
     'projects.unison.cta': 'GitHub で見る',
     'projects.vboard.title': 'V-Board',
     'projects.vboard.description':
-      '音声入力と LLM に対応した、高速で柔軟な Android キーボード。デフォルトでテレメトリーなし。',
+      '音声入力と LLM に対応した、高速で柔軟な Android キーボード。',
     'projects.vboard.cta': 'GitHub で見る',
     'projects.deepreader.title': 'Deep Reader',
     'projects.deepreader.description':
-      'CEFR レベルに合わせた AI 支援翻訳付きで英語の記事を読めるアプリです。',
+      '英語の記事を読むためのアプリ。難しい単語は AI がヒントを出し、CEFR レベルに合わせて翻訳します。',
     'projects.deepreader.cta': 'GitHub で見る',
     'projects.pw.title': 'PW',
     'projects.pw.description':
-      'エンドツーエンド暗号化による安全なシークレット共有サービス。すべてのデータはブラウザ上で暗号化されます。',
+      'エンドツーエンド暗号化による安全なシークレット共有。すべてのデータはブラウザ上で暗号化されます。',
     'projects.pw.cta': 'GitHub で見る',
     'projects.transmitter.title': 'Transmitter',
     'projects.transmitter.description':
@@ -896,23 +896,23 @@ export const ui = {
       "Bonjour. Je suis Eugene, développeur et passionné d'open source. J'écris sur les logiciels, les outils que je crée et ce que j'apprends en chemin.",
     'projects.soika.title': 'soika',
     'projects.soika.description':
-      "Un tracker d'erreurs léger et compatible Sentry pour collecter et trier les erreurs d'applications.",
+      'Une alternative à Sentry ultra rapide et légère, compatible avec ses SDK.',
     'projects.soika.cta': 'Voir sur GitHub',
     'projects.unison.title': 'Unison',
     'projects.unison.description':
-      'Déplace le presse-papiers, les images et les fichiers entre vos appareils sur le réseau local — sans compte ni service cloud.',
+      'Échange de presse-papiers et de fichiers entre Linux, Windows, Android et macOS.',
     'projects.unison.cta': 'Voir sur GitHub',
     'projects.vboard.title': 'V-Board',
     'projects.vboard.description':
-      'Un clavier Android rapide et flexible avec saisie vocale, prise en charge des LLM et sans télémétrie par défaut.',
+      'Un clavier Android rapide et flexible avec saisie vocale et prise en charge des LLM.',
     'projects.vboard.cta': 'Voir sur GitHub',
     'projects.deepreader.title': 'Deep Reader',
     'projects.deepreader.description':
-      'Une application pour lire des articles en anglais avec une traduction partielle assistée par IA adaptée à votre niveau CEFR.',
+      'Lisez des articles en anglais : l’IA suggère les mots difficiles et adapte la traduction à votre niveau CEFR.',
     'projects.deepreader.cta': 'Voir sur GitHub',
     'projects.pw.title': 'PW',
     'projects.pw.description':
-      'Un service sécurisé de partage de secrets avec chiffrement de bout en bout — toutes les données sont chiffrées dans le navigateur.',
+      'Partage sécurisé de secrets avec chiffrement de bout en bout — toutes les données sont chiffrées dans le navigateur.',
     'projects.pw.cta': 'Voir sur GitHub',
     'projects.transmitter.title': 'Transmitter',
     'projects.transmitter.description':
@@ -1069,23 +1069,23 @@ export const ui = {
       'Hallo, ich bin Eugene, Entwickler und Open-Source-Enthusiast. Ich schreibe über Software, Tools, die ich baue, und Dinge, die ich dabei lerne.',
     'projects.soika.title': 'soika',
     'projects.soika.description':
-      'Ein schlanker, Sentry-kompatibler Fehler-Tracker zum Sammeln und Triage von Anwendungsfehlern.',
+      'Eine superschnelle, leichte Sentry-Alternative, kompatibel mit den SDKs.',
     'projects.soika.cta': 'Auf GitHub ansehen',
     'projects.unison.title': 'Unison',
     'projects.unison.description':
-      'Überträgt Zwischenablage, Bilder und Dateien über das lokale Netzwerk zwischen deinen eigenen Geräten — ohne Konto oder Cloud-Dienst.',
+      'Zwischenablage und Dateien zwischen Linux, Windows, Android und macOS austauschen.',
     'projects.unison.cta': 'Auf GitHub ansehen',
     'projects.vboard.title': 'V-Board',
     'projects.vboard.description':
-      'Eine schnelle und flexible Android-Tastatur mit Spracheingabe, LLM-Unterstützung und standardmäßig ohne Telemetrie.',
+      'Eine schnelle und flexible Android-Tastatur mit Spracheingabe und LLM-Unterstützung.',
     'projects.vboard.cta': 'Auf GitHub ansehen',
     'projects.deepreader.title': 'Deep Reader',
     'projects.deepreader.description':
-      'Eine App zum Lesen englischer Artikel mit teilweiser KI-gestützter Übersetzung, angepasst an dein CEFR-Niveau.',
+      'Englische Artikel lesen: KI gibt Hinweise zu schwierigen Wörtern und passt die Übersetzung an dein CEFR-Niveau an.',
     'projects.deepreader.cta': 'Auf GitHub ansehen',
     'projects.pw.title': 'PW',
     'projects.pw.description':
-      'Ein sicherer Dienst zum Teilen von Geheimnissen mit Ende-zu-Ende-Verschlüsselung — alle Daten werden im Browser verschlüsselt.',
+      'Sicheres Teilen von Geheimnissen mit Ende-zu-Ende-Verschlüsselung — alle Daten werden im Browser verschlüsselt.',
     'projects.pw.cta': 'Auf GitHub ansehen',
     'projects.transmitter.title': 'Transmitter',
     'projects.transmitter.description':
