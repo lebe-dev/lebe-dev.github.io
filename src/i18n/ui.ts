@@ -37,10 +37,22 @@ export const ui = {
     'blog.description': "All blog posts by Eugene Lebedev — software, tools I build, and things I learn along the way.",
     'bio.body':
       "Hi. I'm Eugene, a developer and open source enthusiast. I write about software, tools I build, and things I learn along the way.",
-    'projects.submarine.title': 'Submarine',
-    'projects.submarine.description':
-      'A toolkit for translating subtitles with the help of LLMs.',
-    'projects.submarine.cta': 'View on GitHub',
+    'projects.soika.title': 'soika',
+    'projects.soika.description':
+      'A lightweight, Sentry-compatible error tracker for collecting and triaging application errors.',
+    'projects.soika.cta': 'View on GitHub',
+    'projects.unison.title': 'Unison',
+    'projects.unison.description':
+      'Moves clipboard text, images, and files between your own devices over the local network — no account or cloud service.',
+    'projects.unison.cta': 'View on GitHub',
+    'projects.vboard.title': 'V-Board',
+    'projects.vboard.description':
+      'A fast and flexible Android keyboard with voice input, LLM support, and no telemetry by default.',
+    'projects.vboard.cta': 'View on GitHub',
+    'projects.deepreader.title': 'Deep Reader',
+    'projects.deepreader.description':
+      'An app for reading English articles with AI-assisted translation tuned to your CEFR level.',
+    'projects.deepreader.cta': 'View on GitHub',
     'projects.pw.title': 'PW',
     'projects.pw.description':
       'A secure secret-sharing service with end-to-end encryption — all data is encrypted in the browser.',
@@ -50,16 +62,13 @@ export const ui = {
       'A modern web UI for the Transmission BitTorrent client.',
     'projects.transmitter.cta': 'View on GitHub',
     'projects.shortly.title': 'Shortly',
-    'projects.shortly.description': 'A service for creating short links.',
+    'projects.shortly.description':
+      'A service for creating short links.',
     'projects.shortly.cta': 'View on GitHub',
-    'projects.cc.title': 'BTC/GEL Calculator',
-    'projects.cc.description':
-      'Calculates the BTC/GEL rate spread between an exchange office and the market price.',
-    'projects.cc.cta': 'Open app',
-    'projects.deepreader.title': 'Deep Reader',
-    'projects.deepreader.description':
-      'An app for reading English articles with AI-assisted translation tuned to your CEFR level.',
-    'projects.deepreader.cta': 'View on GitHub',
+    'projects.submarine.title': 'Submarine',
+    'projects.submarine.description':
+      'A toolkit for translating subtitles with the help of LLMs.',
+    'projects.submarine.cta': 'View on GitHub',
     'theme.light': 'Switch to light theme',
     'theme.dark': 'Switch to dark theme',
     'lang.switch': 'Choose language',
@@ -200,10 +209,22 @@ export const ui = {
     'blog.description': 'Все записи блога Евгения Лебедева — про софт, инструменты, которые мастерю, и то, что узнаю по пути.',
     'bio.body':
       'Привет. Я Евгений, разработчик open source и энтузиаст. Пишу обо всём, что волнует.',
-    'projects.submarine.title': 'Submarine',
-    'projects.submarine.description':
-      'Набор инструментов для перевода субтитров с помощью LLM.',
-    'projects.submarine.cta': 'Открыть на GitHub',
+    'projects.soika.title': 'soika',
+    'projects.soika.description':
+      'Лёгкий Sentry-совместимый трекер ошибок для сбора и разбора ошибок приложений.',
+    'projects.soika.cta': 'Открыть на GitHub',
+    'projects.unison.title': 'Unison',
+    'projects.unison.description':
+      'Переносит буфер обмена, изображения и файлы между вашими устройствами по локальной сети — без аккаунта и облачного сервиса.',
+    'projects.unison.cta': 'Открыть на GitHub',
+    'projects.vboard.title': 'V-Board',
+    'projects.vboard.description':
+      'Быстрая и гибкая клавиатура для Android с голосовым вводом, поддержкой LLM и без телеметрии по умолчанию.',
+    'projects.vboard.cta': 'Открыть на GitHub',
+    'projects.deepreader.title': 'Deep Reader',
+    'projects.deepreader.description':
+      'Приложение для чтения статей на английском с AI-переводом, подстроенным под ваш уровень владения языком (CEFR).',
+    'projects.deepreader.cta': 'Открыть на GitHub',
     'projects.pw.title': 'PW',
     'projects.pw.description':
       'Сервис безопасного обмена секретами со сквозным шифрованием — все данные шифруются прямо в браузере.',
@@ -213,16 +234,13 @@ export const ui = {
       'Современный веб-интерфейс для торрент-клиента Transmission.',
     'projects.transmitter.cta': 'Открыть на GitHub',
     'projects.shortly.title': 'Shortly',
-    'projects.shortly.description': 'Сервис для создания коротких ссылок.',
+    'projects.shortly.description':
+      'Сервис для создания коротких ссылок.',
     'projects.shortly.cta': 'Открыть на GitHub',
-    'projects.cc.title': 'Калькулятор BTC/GEL',
-    'projects.cc.description':
-      'Считает спред по курсу BTC/GEL между обменником и рыночной ценой.',
-    'projects.cc.cta': 'Открыть приложение',
-    'projects.deepreader.title': 'Deep Reader',
-    'projects.deepreader.description':
-      'Приложение для чтения статей на английском с AI-переводом, подстроенным под ваш уровень владения языком (CEFR).',
-    'projects.deepreader.cta': 'Открыть на GitHub',
+    'projects.submarine.title': 'Submarine',
+    'projects.submarine.description':
+      'Набор инструментов для перевода субтитров с помощью LLM.',
+    'projects.submarine.cta': 'Открыть на GitHub',
     'theme.light': 'Переключить на светлую тему',
     'theme.dark': 'Переключить на тёмную тему',
     'lang.switch': 'Выбрать язык',
@@ -363,10 +381,22 @@ export const ui = {
     'blog.description': 'Todas las entradas del blog de Eugene Lebedev — software, herramientas que construyo y cosas que aprendo por el camino.',
     'bio.body':
       'Hola. Soy Eugene, desarrollador y entusiasta del open source. Escribo sobre software, herramientas que construyo y cosas que aprendo por el camino.',
-    'projects.submarine.title': 'Submarine',
-    'projects.submarine.description':
-      'Un conjunto de herramientas para traducir subtítulos con ayuda de LLM.',
-    'projects.submarine.cta': 'Ver en GitHub',
+    'projects.soika.title': 'soika',
+    'projects.soika.description':
+      'Un rastreador de errores ligero y compatible con Sentry para recopilar y clasificar errores de aplicaciones.',
+    'projects.soika.cta': 'Ver en GitHub',
+    'projects.unison.title': 'Unison',
+    'projects.unison.description':
+      'Mueve el portapapeles, imágenes y archivos entre tus propios dispositivos por la red local, sin cuenta ni servicio en la nube.',
+    'projects.unison.cta': 'Ver en GitHub',
+    'projects.vboard.title': 'V-Board',
+    'projects.vboard.description':
+      'Un teclado rápido y flexible para Android con entrada de voz, soporte de LLM y sin telemetría por defecto.',
+    'projects.vboard.cta': 'Ver en GitHub',
+    'projects.deepreader.title': 'Deep Reader',
+    'projects.deepreader.description':
+      'Una aplicación para leer artículos en inglés con traducción asistida por IA adaptada a tu nivel CEFR.',
+    'projects.deepreader.cta': 'Ver en GitHub',
     'projects.pw.title': 'PW',
     'projects.pw.description':
       'Un servicio seguro para compartir secretos con cifrado de extremo a extremo — todos los datos se cifran en el navegador.',
@@ -376,16 +406,13 @@ export const ui = {
       'Una interfaz web moderna para el cliente BitTorrent Transmission.',
     'projects.transmitter.cta': 'Ver en GitHub',
     'projects.shortly.title': 'Shortly',
-    'projects.shortly.description': 'Un servicio para crear enlaces cortos.',
+    'projects.shortly.description':
+      'Un servicio para crear enlaces cortos.',
     'projects.shortly.cta': 'Ver en GitHub',
-    'projects.cc.title': 'Calculadora BTC/GEL',
-    'projects.cc.description':
-      'Calcula el spread del tipo de cambio BTC/GEL entre una casa de cambio y el precio de mercado.',
-    'projects.cc.cta': 'Abrir app',
-    'projects.deepreader.title': 'Deep Reader',
-    'projects.deepreader.description':
-      'Una aplicación para leer artículos en inglés con traducción asistida por IA adaptada a tu nivel CEFR.',
-    'projects.deepreader.cta': 'Ver en GitHub',
+    'projects.submarine.title': 'Submarine',
+    'projects.submarine.description':
+      'Un conjunto de herramientas para traducir subtítulos con ayuda de LLM.',
+    'projects.submarine.cta': 'Ver en GitHub',
     'theme.light': 'Cambiar a tema claro',
     'theme.dark': 'Cambiar a tema oscuro',
     'lang.switch': 'Elegir idioma',
@@ -527,28 +554,38 @@ export const ui = {
     'blog.description': 'Eugene Lebedev 博客的所有文章——关于软件、我开发的工具，以及在过程中学到的东西。',
     'bio.body':
       '你好，我是 Eugene，一名开发者，也是开源爱好者。我会写一些关于软件、我开发的工具，以及在过程中学到的东西。',
-    'projects.submarine.title': 'Submarine',
-    'projects.submarine.description':
-      '借助 LLM 翻译字幕的工具集。',
-    'projects.submarine.cta': '在 GitHub 上查看',
+    'projects.soika.title': 'soika',
+    'projects.soika.description':
+      '轻量级、兼容 Sentry 的错误追踪器，用于收集和分拣应用错误。',
+    'projects.soika.cta': '在 GitHub 上查看',
+    'projects.unison.title': 'Unison',
+    'projects.unison.description':
+      '通过本地网络在您自己的设备之间传输剪贴板、图片和文件，无需账号或云服务。',
+    'projects.unison.cta': '在 GitHub 上查看',
+    'projects.vboard.title': 'V-Board',
+    'projects.vboard.description':
+      '快速灵活的 Android 键盘，支持语音输入和 LLM，默认不收集遥测数据。',
+    'projects.vboard.cta': '在 GitHub 上查看',
+    'projects.deepreader.title': 'Deep Reader',
+    'projects.deepreader.description':
+      '一个应用，帮助你阅读英语文章，并根据你的 CEFR 水平提供部分 AI 辅助翻译。',
+    'projects.deepreader.cta': '在 GitHub 上查看',
     'projects.pw.title': 'PW',
     'projects.pw.description':
       '一个采用端到端加密的安全密钥分享服务——所有数据都在浏览器中加密。',
     'projects.pw.cta': '在 GitHub 上查看',
     'projects.transmitter.title': 'Transmitter',
-    'projects.transmitter.description': '面向 Transmission BitTorrent 客户端的现代化 Web 界面。',
+    'projects.transmitter.description':
+      '面向 Transmission BitTorrent 客户端的现代化 Web 界面。',
     'projects.transmitter.cta': '在 GitHub 上查看',
     'projects.shortly.title': 'Shortly',
-    'projects.shortly.description': '用于创建短链接的服务。',
+    'projects.shortly.description':
+      '用于创建短链接的服务。',
     'projects.shortly.cta': '在 GitHub 上查看',
-    'projects.cc.title': 'BTC/GEL 计算器',
-    'projects.cc.description':
-      '计算兑换点与市场价格之间的 BTC/GEL 汇率价差。',
-    'projects.cc.cta': '打开应用',
-    'projects.deepreader.title': 'Deep Reader',
-    'projects.deepreader.description':
-      '一个应用，帮助你阅读英语文章，并根据你的 CEFR 水平提供部分 AI 辅助翻译。',
-    'projects.deepreader.cta': '在 GitHub 上查看',
+    'projects.submarine.title': 'Submarine',
+    'projects.submarine.description':
+      '借助 LLM 翻译字幕的工具集。',
+    'projects.submarine.cta': '在 GitHub 上查看',
     'theme.light': '切换到浅色主题',
     'theme.dark': '切换到深色主题',
     'lang.switch': '选择语言',
@@ -687,28 +724,38 @@ export const ui = {
     'blog.description': 'Eugene Lebedev のブログ記事一覧 — ソフトウェアや作っているツール、その過程で学んだことについて。',
     'bio.body':
       'こんにちは。私は開発者で、オープンソース愛好家の Eugene です。作っているソフトウェアやツール、その過程で学んだことについて書いています。',
-    'projects.submarine.title': 'Submarine',
-    'projects.submarine.description':
-      'LLM を活用して字幕を翻訳するためのツールキット。',
-    'projects.submarine.cta': 'GitHub で見る',
+    'projects.soika.title': 'soika',
+    'projects.soika.description':
+      'Sentry 互換の軽量なエラートラッカー。アプリのエラーを収集してトリアージします。',
+    'projects.soika.cta': 'GitHub で見る',
+    'projects.unison.title': 'Unison',
+    'projects.unison.description':
+      'クリップボード、画像、ファイルをローカルネットワーク経由で自分のデバイス間で共有。アカウントもクラウドサービスも不要です。',
+    'projects.unison.cta': 'GitHub で見る',
+    'projects.vboard.title': 'V-Board',
+    'projects.vboard.description':
+      '音声入力と LLM に対応した、高速で柔軟な Android キーボード。デフォルトでテレメトリーなし。',
+    'projects.vboard.cta': 'GitHub で見る',
+    'projects.deepreader.title': 'Deep Reader',
+    'projects.deepreader.description':
+      'CEFR レベルに合わせた AI 支援翻訳付きで英語の記事を読めるアプリです。',
+    'projects.deepreader.cta': 'GitHub で見る',
     'projects.pw.title': 'PW',
     'projects.pw.description':
       'エンドツーエンド暗号化による安全なシークレット共有サービス。すべてのデータはブラウザ上で暗号化されます。',
     'projects.pw.cta': 'GitHub で見る',
     'projects.transmitter.title': 'Transmitter',
-    'projects.transmitter.description': 'Transmission BitTorrent クライアント向けのモダンな Web UI。',
+    'projects.transmitter.description':
+      'Transmission BitTorrent クライアント向けのモダンな Web UI。',
     'projects.transmitter.cta': 'GitHub で見る',
     'projects.shortly.title': 'Shortly',
-    'projects.shortly.description': '短縮リンクを作成するサービス。',
+    'projects.shortly.description':
+      '短縮リンクを作成するサービス。',
     'projects.shortly.cta': 'GitHub で見る',
-    'projects.cc.title': 'BTC/GEL計算機',
-    'projects.cc.description':
-      '両替所とリアルタイムの市場価格との BTC/GEL レートのスプレッドを計算します。',
-    'projects.cc.cta': 'アプリを開く',
-    'projects.deepreader.title': 'Deep Reader',
-    'projects.deepreader.description':
-      'CEFR レベルに合わせた AI 支援翻訳付きで英語の記事を読めるアプリです。',
-    'projects.deepreader.cta': 'GitHub で見る',
+    'projects.submarine.title': 'Submarine',
+    'projects.submarine.description':
+      'LLM を活用して字幕を翻訳するためのツールキット。',
+    'projects.submarine.cta': 'GitHub で見る',
     'theme.light': 'ライトテーマに切り替え',
     'theme.dark': 'ダークテーマに切り替え',
     'lang.switch': '言語を選択',
@@ -847,29 +894,38 @@ export const ui = {
     'blog.description': "Tous les articles du blog d'Eugene Lebedev — logiciels, outils que je crée et choses apprises en chemin.",
     'bio.body':
       "Bonjour. Je suis Eugene, développeur et passionné d'open source. J'écris sur les logiciels, les outils que je crée et ce que j'apprends en chemin.",
-    'projects.submarine.title': 'Submarine',
-    'projects.submarine.description':
-      "Une boîte à outils pour traduire des sous-titres à l'aide de LLM.",
-    'projects.submarine.cta': 'Voir sur GitHub',
+    'projects.soika.title': 'soika',
+    'projects.soika.description':
+      "Un tracker d'erreurs léger et compatible Sentry pour collecter et trier les erreurs d'applications.",
+    'projects.soika.cta': 'Voir sur GitHub',
+    'projects.unison.title': 'Unison',
+    'projects.unison.description':
+      'Déplace le presse-papiers, les images et les fichiers entre vos appareils sur le réseau local — sans compte ni service cloud.',
+    'projects.unison.cta': 'Voir sur GitHub',
+    'projects.vboard.title': 'V-Board',
+    'projects.vboard.description':
+      'Un clavier Android rapide et flexible avec saisie vocale, prise en charge des LLM et sans télémétrie par défaut.',
+    'projects.vboard.cta': 'Voir sur GitHub',
+    'projects.deepreader.title': 'Deep Reader',
+    'projects.deepreader.description':
+      'Une application pour lire des articles en anglais avec une traduction partielle assistée par IA adaptée à votre niveau CEFR.',
+    'projects.deepreader.cta': 'Voir sur GitHub',
     'projects.pw.title': 'PW',
     'projects.pw.description':
-      "Un service sécurisé de partage de secrets avec chiffrement de bout en bout — toutes les données sont chiffrées dans le navigateur.",
+      'Un service sécurisé de partage de secrets avec chiffrement de bout en bout — toutes les données sont chiffrées dans le navigateur.',
     'projects.pw.cta': 'Voir sur GitHub',
     'projects.transmitter.title': 'Transmitter',
     'projects.transmitter.description':
       'Une interface web moderne pour le client BitTorrent Transmission.',
     'projects.transmitter.cta': 'Voir sur GitHub',
     'projects.shortly.title': 'Shortly',
-    'projects.shortly.description': 'Un service de création de liens courts.',
+    'projects.shortly.description':
+      'Un service de création de liens courts.',
     'projects.shortly.cta': 'Voir sur GitHub',
-    'projects.cc.title': 'Calculateur BTC/GEL',
-    'projects.cc.description':
-      'Calcule le spread du taux BTC/GEL entre un bureau de change et le cours du marché.',
-    'projects.cc.cta': "Ouvrir l'app",
-    'projects.deepreader.title': 'Deep Reader',
-    'projects.deepreader.description':
-      'Une application pour lire des articles en anglais avec une traduction partielle assistée par IA adaptée à votre niveau CEFR.',
-    'projects.deepreader.cta': 'Voir sur GitHub',
+    'projects.submarine.title': 'Submarine',
+    'projects.submarine.description':
+      "Une boîte à outils pour traduire des sous-titres à l'aide de LLM.",
+    'projects.submarine.cta': 'Voir sur GitHub',
     'theme.light': 'Passer au thème clair',
     'theme.dark': 'Passer au thème sombre',
     'lang.switch': 'Choisir la langue',
@@ -1011,10 +1067,22 @@ export const ui = {
     'blog.description': 'Alle Blogbeiträge von Eugene Lebedev — Software, Tools, die ich baue, und Dinge, die ich dabei lerne.',
     'bio.body':
       'Hallo, ich bin Eugene, Entwickler und Open-Source-Enthusiast. Ich schreibe über Software, Tools, die ich baue, und Dinge, die ich dabei lerne.',
-    'projects.submarine.title': 'Submarine',
-    'projects.submarine.description':
-      'Ein Toolkit zum Übersetzen von Untertiteln mit Hilfe von LLMs.',
-    'projects.submarine.cta': 'Auf GitHub ansehen',
+    'projects.soika.title': 'soika',
+    'projects.soika.description':
+      'Ein schlanker, Sentry-kompatibler Fehler-Tracker zum Sammeln und Triage von Anwendungsfehlern.',
+    'projects.soika.cta': 'Auf GitHub ansehen',
+    'projects.unison.title': 'Unison',
+    'projects.unison.description':
+      'Überträgt Zwischenablage, Bilder und Dateien über das lokale Netzwerk zwischen deinen eigenen Geräten — ohne Konto oder Cloud-Dienst.',
+    'projects.unison.cta': 'Auf GitHub ansehen',
+    'projects.vboard.title': 'V-Board',
+    'projects.vboard.description':
+      'Eine schnelle und flexible Android-Tastatur mit Spracheingabe, LLM-Unterstützung und standardmäßig ohne Telemetrie.',
+    'projects.vboard.cta': 'Auf GitHub ansehen',
+    'projects.deepreader.title': 'Deep Reader',
+    'projects.deepreader.description':
+      'Eine App zum Lesen englischer Artikel mit teilweiser KI-gestützter Übersetzung, angepasst an dein CEFR-Niveau.',
+    'projects.deepreader.cta': 'Auf GitHub ansehen',
     'projects.pw.title': 'PW',
     'projects.pw.description':
       'Ein sicherer Dienst zum Teilen von Geheimnissen mit Ende-zu-Ende-Verschlüsselung — alle Daten werden im Browser verschlüsselt.',
@@ -1024,16 +1092,13 @@ export const ui = {
       'Eine moderne Web-Oberfläche für den BitTorrent-Client Transmission.',
     'projects.transmitter.cta': 'Auf GitHub ansehen',
     'projects.shortly.title': 'Shortly',
-    'projects.shortly.description': 'Ein Dienst zum Erstellen von Kurzlinks.',
+    'projects.shortly.description':
+      'Ein Dienst zum Erstellen von Kurzlinks.',
     'projects.shortly.cta': 'Auf GitHub ansehen',
-    'projects.cc.title': 'BTC/GEL-Rechner',
-    'projects.cc.description':
-      'Berechnet den BTC/GEL-Kursspread zwischen einer Wechselstube und dem Marktkurs.',
-    'projects.cc.cta': 'App öffnen',
-    'projects.deepreader.title': 'Deep Reader',
-    'projects.deepreader.description':
-      'Eine App zum Lesen englischer Artikel mit teilweiser KI-gestützter Übersetzung, angepasst an dein CEFR-Niveau.',
-    'projects.deepreader.cta': 'Auf GitHub ansehen',
+    'projects.submarine.title': 'Submarine',
+    'projects.submarine.description':
+      'Ein Toolkit zum Übersetzen von Untertiteln mit Hilfe von LLMs.',
+    'projects.submarine.cta': 'Auf GitHub ansehen',
     'theme.light': 'Zu hellem Design wechseln',
     'theme.dark': 'Zu dunklem Design wechseln',
     'lang.switch': 'Sprache wählen',
