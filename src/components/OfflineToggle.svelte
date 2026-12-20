@@ -195,8 +195,8 @@
   </span>
 {/if}
 
-{#if known}
-  <span class="offline-button">
+<span class="offline-button">
+  {#if known}
     <button
       type="button"
       class="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium outline-none select-none transition-all hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 cursor-pointer [&_svg]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
@@ -225,8 +225,10 @@
         />
       </svg>
     {/if}
-  </span>
+  {/if}
+</span>
 
+{#if known}
   <span class="visually-hidden" aria-live="polite">
     {#if syncing}
       {labels.saving} — {Math.round(progress * 100)}%
@@ -289,9 +291,14 @@
     }
   }
 
+  /* The slot is always rendered at button size so the button appearing after
+     hydration does not shift the rest of the header. */
   .offline-button {
     position: relative;
     display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
   }
 
   .offline-button :global(.saved-icon) {
