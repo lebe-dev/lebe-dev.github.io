@@ -183,16 +183,26 @@ const readingLabels = {
       trigger.setAttribute('data-active', '');
       title.textContent = definition.previousElementSibling?.textContent ?? '';
       text.textContent = definition.textContent;
+      tooltip.style.maxHeight = '';
       tooltip.hidden = false;
+      tooltip.scrollTop = 0;
 
+      const margin = 12;
+      const gap = 6;
       const rect = trigger.getBoundingClientRect();
-      const { offsetWidth: width, offsetHeight: height } = tooltip;
+      const { clientWidth, clientHeight } = document.documentElement;
+      const above = rect.top - gap - margin;
+      const below = clientHeight - rect.bottom - gap - margin;
+      const placeAbove = tooltip.offsetHeight <= above || above > below;
+      tooltip.style.maxHeight = `${Math.max(0, placeAbove ? above : below)}px`;
+
+      const width = tooltip.offsetWidth;
       const centered = rect.left + (rect.width - width) / 2;
-      const rightEdge = document.documentElement.clientWidth - width - 12;
-      const left = Math.min(Math.max(12, centered), rightEdge);
-      const top = rect.top - height - 6;
+      const rightEdge = clientWidth - width - margin;
+      const left = Math.max(margin, Math.min(centered, rightEdge));
+      const top = placeAbove ? rect.top - gap - tooltip.offsetHeight : rect.bottom + gap;
       tooltip.style.left = `${left}px`;
-      tooltip.style.top = `${top >= 12 ? top : rect.bottom + 6}px`;
+      tooltip.style.top = `${top}px`;
     };
 
     chapter.addEventListener('pointerover', (event) => {
@@ -219,12 +229,18 @@ const readingLabels = {
       if (active && triggerFor(event.target) === active) hide();
     });
     document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && tooltip.contains(event.target)) return;
       const trigger = triggerFor(event.target);
       if (trigger) show(trigger);
       else hide();
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') hide();
+      if (!active || document.activeElement !== active || tooltip.scrollHeight <= tooltip.clientHeight) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        tooltip.scrollTop += event.key === 'ArrowDown' ? 40 : -40;
+      }
     });
     window.addEventListener('scroll', hide, { passive: true });
     window.addEventListener('resize', hide);

@@ -36,7 +36,7 @@
 </div>
 
 {#if glossary.length > 0}
-  <div class="chapter-tooltip" data-chapter-tooltip hidden aria-hidden="true">
+  <div class="chapter-tooltip" data-chapter-tooltip hidden aria-hidden="true" tabindex="-1">
     <strong></strong><span></span>
   </div>
   <section class="glossary" aria-labelledby="glossary-heading">
@@ -108,6 +108,8 @@
     box-sizing: border-box;
     width: max-content;
     max-width: min(24rem, calc(100vw - 1.5rem));
+    overflow: auto;
+    overscroll-behavior: contain;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--primary);
     border-radius: 0.375rem;
