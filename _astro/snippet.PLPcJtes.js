@@ -1,0 +1,2 @@
+import{a2 as c,K as p,bj as f,az as _,ay as d,ax as l,ar as u,O as h,k as m,c as g}from"./branches.BsQa_el3.js";function y(r,n,...t){var e=new g(r);h(()=>{const a=n()??null;e.ensure(a,a&&(s=>a(s,...t)))},m)}function b(r){return(n,...t)=>{var e=r(...t),a;if(_)a=d,l();else{var s=e.render().trim(),o=c(s);a=u(o),n.before(a)}const i=e.setup?.(a);p(a,a),typeof i=="function"&&f(i)}}export{b as c,y as s};
+//# sourceMappingURL=snippet.PLPcJtes.js.map

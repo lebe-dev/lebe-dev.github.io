@@ -1,0 +1,2 @@
+import{Z as w,ab as u,b2 as S,bp as e,x as h,e as o,S as x}from"./branches.BsQa_el3.js";function n(r,s){return r===s||r?.[x]===s}function v(r={},s,i,T){var c=w.r,p=h;return u(()=>{var f,a;return S(()=>{f=a,a=[],e(()=>{n(i(...a),r)||(s(r,...a),f&&n(i(...f),r)&&s(null,...f))})}),()=>{let t=p;for(;t!==c&&t.parent!==null&&t.parent.f&o;)t=t.parent;const b=()=>{a&&n(i(...a),r)&&s(null,...a)},d=t.teardown;t.teardown=()=>{b(),d?.()}}}),r}export{v as b};
+//# sourceMappingURL=this.ktvfEVRQ.js.map
