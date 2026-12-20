@@ -108,14 +108,6 @@ const subtitleEntries: HomeEntry[] = [...subtitles]
     </h2>
     <PostsList lang={lang} posts={posts} />
   </section>
-  <section aria-labelledby="podcasts-heading">
-    <h2 id="podcasts-heading" class="section-title">{t('section.podcasts')}</h2>
-    <p class="muted section-subtitle">{t('section.podcasts.subtitle')}</p>
-    <HomeEntries entries={podcastEntries} />
-    <p class="section-more">
-      <a href={`/${lang}/podcasts/`}>{t('section.allPodcasts')}</a>
-    </p>
-  </section>
   {lang === 'ru' && articleEntries.length > 0 && (
     <section aria-labelledby="articles-heading">
       <h2 id="articles-heading" class="section-title">Переводы статей</h2>
@@ -126,6 +118,14 @@ const subtitleEntries: HomeEntry[] = [...subtitles]
       </p>
     </section>
   )}
+  <section aria-labelledby="podcasts-heading">
+    <h2 id="podcasts-heading" class="section-title">{t('section.podcasts')}</h2>
+    <p class="muted section-subtitle">{t('section.podcasts.subtitle')}</p>
+    <HomeEntries entries={podcastEntries} />
+    <p class="section-more">
+      <a href={`/${lang}/podcasts/`}>{t('section.allPodcasts')}</a>
+    </p>
+  </section>
   {lang === 'ru' && (
     <section aria-labelledby="books-heading">
       <h2 id="books-heading" class="section-title">Переводы книг</h2>
