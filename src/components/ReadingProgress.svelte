@@ -128,6 +128,22 @@
     clearTimeout(resumeTimer);
   };
 
+  const restoreTarget = () => {
+    dismissResume();
+    const store = loadStore();
+    const stored = getProgress(store, target);
+    const alreadyRead = isRead(store, target);
+    read = alreadyRead;
+    onLayoutChange();
+
+    // A link to an anchor is an explicit destination.
+    const anchored = location.hash.length > 1;
+    if (!anchored && shouldResume(stored, alreadyRead) && stored - ratio > RESUME_MIN_GAP) {
+      resumeTo = stored;
+      resumeTimer = setTimeout(dismissResume, RESUME_TIMEOUT);
+    }
+  };
+
   const resume = () => {
     const to = resumeTo;
     dismissResume();
@@ -161,28 +177,15 @@
     flush(target);
     target = next;
     if (!ready) return;
-    const store = loadStore();
-    read = isRead(store, target);
-    syncGeometry();
-    ratio = scrollRatio(geometry());
-    paint();
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    restoreTarget();
   });
 
   onMount(() => {
     content = document.querySelector<HTMLElement>(contentSelector);
-    syncGeometry();
-    const store = loadStore();
-    const stored = getProgress(store, target);
-    read = isRead(store, target);
-    ratio = scrollRatio(geometry());
+    restoreTarget();
     ready = true;
-
-    // A link to an anchor is an explicit destination — don't argue with it.
-    const anchored = location.hash.length > 1;
-    if (!anchored && shouldResume(stored, read) && stored - ratio > RESUME_MIN_GAP) {
-      resumeTo = stored;
-      resumeTimer = setTimeout(dismissResume, RESUME_TIMEOUT);
-    }
 
     let resizeObserver: ResizeObserver | undefined;
     if (content && typeof ResizeObserver !== 'undefined') {

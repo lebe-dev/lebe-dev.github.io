@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { Tooltip as TooltipPrimitive } from 'bits-ui';
   import * as Tooltip from '$lib/components/ui/tooltip';
   import { formatTimecode, segmentId } from '$lib/podcastTimecode';
@@ -120,7 +120,19 @@
 
     content = next;
     current = lang;
-    if (remember) rememberLanguage(lang);
+    if (remember) {
+      rememberLanguage(lang);
+      return;
+    }
+
+    // The initial timecode may only exist in the transcript we just loaded.
+    const anchor = location.hash;
+    if (anchor.startsWith('#t-')) {
+      await tick();
+      if (request === attempt && location.hash === anchor) {
+        document.getElementById(anchor.slice(1))?.scrollIntoView();
+      }
+    }
   };
 </script>
 
