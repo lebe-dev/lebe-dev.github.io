@@ -7,6 +7,7 @@
   import { Button } from '$lib/components/ui/button';
   import { Textarea } from '$lib/components/ui/textarea';
   import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
+  import * as Tooltip from '$lib/components/ui/tooltip';
   import * as Dialog from '$lib/components/ui/dialog';
   import EllipsisVerticalIcon from '@lucide/svelte/icons/ellipsis-vertical';
   import UploadIcon from '@lucide/svelte/icons/upload';
@@ -25,6 +26,8 @@
     techTitle: string;
     exportTitle: string;
     importTitle: string;
+    exportHint: string;
+    importHint: string;
     exportBody: string;
     copy: string;
     copied: string;
@@ -115,30 +118,56 @@
   const reload = () => location.reload();
 </script>
 
-<DropdownMenu.Root bind:open={menuOpen}>
-  <DropdownMenu.Trigger>
-    {#snippet child({ props })}
-      <Button {...props} type="button" variant="ghost" size="icon" aria-label={labels.menu}>
-        <EllipsisVerticalIcon />
-      </Button>
-    {/snippet}
-  </DropdownMenu.Trigger>
-  <DropdownMenu.Content align="end">
-    <DropdownMenu.Item onSelect={openExport}>
-      <DownloadIcon />
-      {labels.exportTitle}
-    </DropdownMenu.Item>
-    <DropdownMenu.Item onSelect={openImport}>
-      <UploadIcon />
-      {labels.importTitle}
-    </DropdownMenu.Item>
-    <DropdownMenu.Separator />
-    <DropdownMenu.Item onSelect={() => { window.location.href = techHref; }}>
-      <InfoIcon />
-      {labels.techTitle}
-    </DropdownMenu.Item>
-  </DropdownMenu.Content>
-</DropdownMenu.Root>
+<Tooltip.Provider delayDuration={150}>
+  <DropdownMenu.Root bind:open={menuOpen}>
+    <DropdownMenu.Trigger>
+      {#snippet child({ props })}
+        <Button {...props} type="button" variant="ghost" size="icon" aria-label={labels.menu}>
+          <EllipsisVerticalIcon />
+        </Button>
+      {/snippet}
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content align="end">
+      <Tooltip.Root>
+        <Tooltip.Trigger>
+          {#snippet child({ props })}
+            {@const { type, ...attrs } = props}
+            <span {...attrs} tabindex={-1} class="block">
+              <DropdownMenu.Item class="w-full text-[0.8rem]" onSelect={openExport}>
+                <DownloadIcon />
+                {labels.exportTitle}
+              </DropdownMenu.Item>
+            </span>
+          {/snippet}
+        </Tooltip.Trigger>
+        <Tooltip.Content side="left" sideOffset={8} collisionPadding={8} class="max-w-[min(16rem,calc(100vw-1.5rem))]">
+          {labels.exportHint}
+        </Tooltip.Content>
+      </Tooltip.Root>
+      <Tooltip.Root>
+        <Tooltip.Trigger>
+          {#snippet child({ props })}
+            {@const { type, ...attrs } = props}
+            <span {...attrs} tabindex={-1} class="block">
+              <DropdownMenu.Item class="w-full text-[0.8rem]" onSelect={openImport}>
+                <UploadIcon />
+                {labels.importTitle}
+              </DropdownMenu.Item>
+            </span>
+          {/snippet}
+        </Tooltip.Trigger>
+        <Tooltip.Content side="left" sideOffset={8} collisionPadding={8} class="max-w-[min(16rem,calc(100vw-1.5rem))]">
+          {labels.importHint}
+        </Tooltip.Content>
+      </Tooltip.Root>
+      <DropdownMenu.Separator />
+      <DropdownMenu.Item class="text-[0.8rem]" onSelect={() => { window.location.href = techHref; }}>
+        <InfoIcon />
+        {labels.techTitle}
+      </DropdownMenu.Item>
+    </DropdownMenu.Content>
+  </DropdownMenu.Root>
+</Tooltip.Provider>
 
 <Dialog.Root bind:open={exportOpen}>
   <Dialog.Content closeLabel={labels.close}>
